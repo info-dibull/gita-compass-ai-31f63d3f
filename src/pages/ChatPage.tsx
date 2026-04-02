@@ -393,10 +393,10 @@ export default function ChatPage() {
   return (
     <Layout hideFooter={isMobile} hideHeader={isMobile}>
       <SEOHead
-        title="Talk to Krishna - Personal Wisdom Guide"
-        description="Talk to Krishna and receive personalized wisdom from the Bhagavad Gita. Get guidance for anxiety, decision-making, and life challenges."
+        title="Talk to Krishna - AI Bhagavad Gita Counselor for Life Problems"
+        description="Talk to Krishna for free AI-powered guidance from 700+ Bhagavad Gita verses. Get personalized wisdom for anxiety, career, relationships & life decisions in 10+ languages."
         canonicalUrl="https://www.bhagavadgitagyan.com/chat"
-        keywords={['talk to Krishna', 'Gita guidance', 'wisdom chat', 'personal guide', 'life advice']}
+        keywords={['talk to Krishna', 'Bhagavad Gita AI', 'Gita counselor', 'Krishna guidance', 'spiritual AI chat', 'life advice Bhagavad Gita', 'anxiety help Gita', 'free Gita wisdom']}
         structuredData={generateBreadcrumbSchema([
           { name: 'Home', url: 'https://www.bhagavadgitagyan.com/' },
           { name: 'Talk to Krishna', url: 'https://www.bhagavadgitagyan.com/chat' },

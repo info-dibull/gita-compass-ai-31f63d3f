@@ -48,6 +48,11 @@ const Index = () => {
         description="Transform your struggles into strength with AI-powered guidance from the Bhagavad Gita. Find timeless solutions for anxiety, fear, confusion, and life decisions."
         canonicalUrl="https://www.bhagavadgitagyan.com/"
         keywords={['Bhagavad Gita', 'Bhagavad Gita online', 'Gita wisdom', 'anxiety help', 'fear', 'confusion', 'life advice', 'AI spiritual guidance', 'ancient wisdom', 'Bhagavad Gita in English', 'Bhagavad Gita meaning']}
+        hreflang={[
+          { lang: 'en', url: 'https://www.bhagavadgitagyan.com/' },
+          { lang: 'hi', url: 'https://www.bhagavadgitagyan.com/hi' },
+          { lang: 'x-default', url: 'https://www.bhagavadgitagyan.com/' },
+        ]}
         structuredData={[
           generateKnowledgeGraph(),
           generateSiteNavigationSchema(),
