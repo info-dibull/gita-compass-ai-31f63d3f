@@ -521,10 +521,10 @@ export default function ChatPage() {
 
           {/* Chat Area */}
           <div className={cn(
-            "flex-1 flex flex-col relative min-h-0",
+            "flex-1 min-h-0 flex flex-col relative",
             isMobile 
-              ? "bg-background overflow-hidden" 
-              : "rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/[0.03] overflow-hidden"
+              ? "bg-background" 
+              : "rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/[0.03]"
           )}>
             {/* Messages Area */}
             <div 
