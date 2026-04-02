@@ -36,7 +36,19 @@ export function SEOHead({
 }: SEOHeadProps) {
   const location = useLocation();
   const fullTitle = title.includes('Bhagavad Gita Gyan') ? title : `${title} | Bhagavad Gita Gyan`;
-  const resolvedCanonical = canonicalUrl || `${CANONICAL_DOMAIN}${location.pathname}`;
+  // Normalize canonical: strip trailing slash (except root)
+  const rawCanonical = canonicalUrl || `${CANONICAL_DOMAIN}${location.pathname}`;
+  const resolvedCanonical =
+    rawCanonical.length > CANONICAL_DOMAIN.length + 1 && rawCanonical.endsWith('/')
+      ? rawCanonical.slice(0, -1)
+      : rawCanonical;
+
+  // Auto-inject x-default hreflang if hreflang is provided but missing it
+  const resolvedHreflang = hreflang
+    ? hreflang.some(h => h.lang === 'x-default')
+      ? hreflang
+      : [...hreflang, { lang: 'x-default', url: resolvedCanonical }]
+    : undefined;
   const isNonCanonicalDomain = typeof window !== 'undefined' && 
     !window.location.hostname.includes('bhagavadgitagyan.com');
 
@@ -85,7 +97,7 @@ export function SEOHead({
       <link rel="canonical" href={resolvedCanonical} />
       
       {/* Hreflang for multilingual */}
-      {hreflang?.map(h => (
+      {resolvedHreflang?.map(h => (
         <link key={h.lang} rel="alternate" hrefLang={h.lang} href={h.url} />
       ))}
       
