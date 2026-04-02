@@ -106,7 +106,7 @@ export default function ChaptersPage() {
         keywords={['Bhagavad Gita chapters', '18 chapters', 'Gita summary', 'chapter guide', 'spiritual journey']}
         hreflang={[
           { lang: 'en', url: 'https://www.bhagavadgitagyan.com/chapters' },
-          { lang: 'hi', url: 'https://www.bhagavadgitagyan.com/hi' },
+          { lang: 'hi', url: 'https://www.bhagavadgitagyan.com/hi/chapters' },
           { lang: 'x-default', url: 'https://www.bhagavadgitagyan.com/chapters' },
         ]}
         structuredData={[

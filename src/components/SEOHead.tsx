@@ -97,7 +97,7 @@ export function SEOHead({
       <link rel="canonical" href={resolvedCanonical} />
       
       {/* Hreflang for multilingual */}
-      {hreflang?.map(h => (
+      {resolvedHreflang?.map(h => (
         <link key={h.lang} rel="alternate" hrefLang={h.lang} href={h.url} />
       ))}
       
