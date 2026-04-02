@@ -513,7 +513,7 @@ export default function ChatPage() {
           ? "" 
           : "py-3"
       )}>
-        <div className="max-w-5xl mx-auto h-full flex gap-4">
+        <div className="max-w-5xl mx-auto flex-1 min-h-0 flex gap-4">
           {/* Chat History Sidebar - desktop only */}
           <ChatHistorySidebar
             userId={user?.id}
