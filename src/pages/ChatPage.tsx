@@ -532,9 +532,9 @@ export default function ChatPage() {
               : "rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/[0.03]"
           )}>
             {/* Messages Area */}
-            <ScrollArea 
+            <div 
               className={cn(
-                "flex-1 relative",
+                "flex-1 overflow-y-auto relative",
                 isMobile ? "px-3 pt-2 pb-1" : "p-6"
               )}
               ref={scrollRef}
