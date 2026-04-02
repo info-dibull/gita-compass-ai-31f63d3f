@@ -730,7 +730,7 @@ export default function ChatPage() {
                   )}
                 </div>
               )}
-            </ScrollArea>
+            </div>
 
             {/* Scroll to bottom */}
             {showScrollButton && (
