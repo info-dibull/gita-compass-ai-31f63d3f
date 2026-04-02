@@ -540,7 +540,9 @@ export default function ChatPage() {
               ref={scrollRef}
             >
               {messages.length === 0 ? (
-                <MultiLanguageStarters onSelect={handleQuickAction} selectedLanguage={preferredLanguage} />
+                <div className="flex items-center justify-center min-h-full">
+                  <MultiLanguageStarters onSelect={handleQuickAction} selectedLanguage={preferredLanguage} />
+                </div>
               ) : (
                 <div className={cn(
                   "max-w-3xl mx-auto",
