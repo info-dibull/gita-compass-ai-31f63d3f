@@ -506,12 +506,12 @@ export default function ChatPage() {
         </SheetContent>
       </Sheet>
 
-      {/* Main Chat Container - full height on mobile */}
+      {/* Main Chat Container - full height */}
       <div className={cn(
-        "container mx-auto px-0 sm:px-6 lg:px-8 sm:py-3",
+        "container mx-auto px-0 sm:px-6 lg:px-8 flex-1 min-h-0 flex flex-col",
         isMobile 
-          ? "h-[calc(100dvh-48px)]" // dvh for mobile viewport, minus header
-          : "py-3 h-[calc(100vh-10rem)]"
+          ? "" 
+          : "py-3"
       )}>
         <div className="max-w-5xl mx-auto h-full flex gap-4">
           {/* Chat History Sidebar - desktop only */}
