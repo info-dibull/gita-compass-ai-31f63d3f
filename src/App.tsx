@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import { MobileInstallGate } from "./components/MobileInstallGate";
 import { RedirectHandler } from "./components/seo/RedirectHandler";
 import { GlobalCanonical } from "./components/seo/GlobalCanonical";
+import { NonWwwRedirect } from "./components/seo/NonWwwRedirect";
 import { PageViewTracker } from "./components/PageViewTracker";
 import { PerformanceOptimizer } from "./components/seo/PerformanceOptimizer";
 import { AdvancedStructuredData } from "./components/seo/AdvancedStructuredData";
