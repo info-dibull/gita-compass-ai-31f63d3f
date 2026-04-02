@@ -81,6 +81,7 @@ const App = () => (
             <ScrollToTop />
             <RedirectHandler />
             <GlobalCanonical />
+            <NonWwwRedirect />
             <AdvancedStructuredData />
             <PageViewTracker />
             <PerformanceOptimizer />
