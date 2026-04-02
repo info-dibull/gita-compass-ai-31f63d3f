@@ -391,12 +391,12 @@ export default function ChatPage() {
   const isOverLimit = charCount > MAX_CHARS;
 
   return (
-    <Layout hideFooter={isMobile} hideHeader={isMobile}>
+    <Layout hideFooter={isMobile} hideHeader={isMobile} mainClassName="flex flex-col min-h-0">
       <SEOHead
-        title="Talk to Krishna - Personal Wisdom Guide"
-        description="Talk to Krishna and receive personalized wisdom from the Bhagavad Gita. Get guidance for anxiety, decision-making, and life challenges."
+        title="Talk to Krishna - AI Bhagavad Gita Counselor for Life Problems"
+        description="Talk to Krishna for free AI-powered guidance from 700+ Bhagavad Gita verses. Get personalized wisdom for anxiety, career, relationships & life decisions in 10+ languages."
         canonicalUrl="https://www.bhagavadgitagyan.com/chat"
-        keywords={['talk to Krishna', 'Gita guidance', 'wisdom chat', 'personal guide', 'life advice']}
+        keywords={['talk to Krishna', 'Bhagavad Gita AI', 'Gita counselor', 'Krishna guidance', 'spiritual AI chat', 'life advice Bhagavad Gita', 'anxiety help Gita', 'free Gita wisdom']}
         structuredData={generateBreadcrumbSchema([
           { name: 'Home', url: 'https://www.bhagavadgitagyan.com/' },
           { name: 'Talk to Krishna', url: 'https://www.bhagavadgitagyan.com/chat' },
@@ -506,13 +506,8 @@ export default function ChatPage() {
         </SheetContent>
       </Sheet>
 
-      {/* Main Chat Container - full height on mobile */}
-      <div className={cn(
-        "container mx-auto px-0 sm:px-6 lg:px-8 sm:py-3",
-        isMobile 
-          ? "h-[calc(100dvh-48px)]" // dvh for mobile viewport, minus header
-          : "py-3 h-[calc(100vh-10rem)]"
-      )}>
+      {/* Main Chat Container */}
+      <div className="container mx-auto px-0 sm:px-6 lg:px-8 py-3" style={{ height: isMobile ? 'calc(100dvh - 48px)' : 'calc(100vh - 180px)' }}>
         <div className="max-w-5xl mx-auto h-full flex gap-4">
           {/* Chat History Sidebar - desktop only */}
           <ChatHistorySidebar
@@ -526,15 +521,15 @@ export default function ChatPage() {
 
           {/* Chat Area */}
           <div className={cn(
-            "flex-1 flex flex-col overflow-hidden relative",
+            "flex-1 min-h-0 flex flex-col relative",
             isMobile 
               ? "bg-background" 
               : "rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/[0.03]"
           )}>
             {/* Messages Area */}
-            <ScrollArea 
+            <div 
               className={cn(
-                "flex-1 relative",
+                "flex-1 overflow-y-auto relative",
                 isMobile ? "px-3 pt-2 pb-1" : "p-6"
               )}
               ref={scrollRef}
@@ -730,7 +725,7 @@ export default function ChatPage() {
                   )}
                 </div>
               )}
-            </ScrollArea>
+            </div>
 
             {/* Scroll to bottom */}
             {showScrollButton && (
