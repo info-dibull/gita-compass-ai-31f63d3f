@@ -837,6 +837,6 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
-    </Layout>
+    </div>
   );
 }
