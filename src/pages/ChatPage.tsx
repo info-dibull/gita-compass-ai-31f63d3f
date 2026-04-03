@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Layout } from '@/components/layout/Layout';
+import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
@@ -391,7 +391,8 @@ export default function ChatPage() {
   const isOverLimit = charCount > MAX_CHARS;
 
   return (
-    <Layout hideFooter={isMobile} hideHeader={isMobile} mainClassName="flex flex-col min-h-0">
+    <div className="h-[100dvh] flex flex-col overflow-hidden">
+      {!isMobile && <Header />}
       <SEOHead
         title="Talk to Krishna - AI Bhagavad Gita Counselor for Life Problems"
         description="Talk to Krishna for free AI-powered guidance from 700+ Bhagavad Gita verses. Get personalized wisdom for anxiety, career, relationships & life decisions in 10+ languages."
@@ -507,7 +508,7 @@ export default function ChatPage() {
       </Sheet>
 
       {/* Main Chat Container */}
-      <div className="container mx-auto px-0 sm:px-6 lg:px-8 py-3" style={{ height: isMobile ? 'calc(100dvh - 48px)' : 'calc(100vh - 180px)' }}>
+      <div className="flex-1 min-h-0 container mx-auto px-0 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto h-full flex gap-4">
           {/* Chat History Sidebar - desktop only */}
           <ChatHistorySidebar
@@ -837,6 +838,6 @@ export default function ChatPage() {
           </div>
         </div>
       </div>
-    </Layout>
+    </div>
   );
 }
