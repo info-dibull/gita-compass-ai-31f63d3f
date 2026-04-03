@@ -391,7 +391,7 @@ export default function ChatPage() {
   const isOverLimit = charCount > MAX_CHARS;
 
   return (
-    <Layout hideFooter hideBreadcrumbs hideHeader={isMobile}>
+    <div className="h-screen flex flex-col overflow-hidden">
       <SEOHead
         title="Talk to Krishna - AI Bhagavad Gita Counselor for Life Problems"
         description="Talk to Krishna for free AI-powered guidance from 700+ Bhagavad Gita verses. Get personalized wisdom for anxiety, career, relationships & life decisions in 10+ languages."
