@@ -13,11 +13,12 @@ interface LayoutProps {
 }
 
 export function Layout({ children, hideFooter, hideHeader, hideBreadcrumbs, mainClassName }: LayoutProps) {
+  const isOverflowHidden = mainClassName?.includes('overflow-hidden');
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className={cn("flex flex-col", isOverflowHidden ? "h-screen" : "min-h-screen")}>
       {!hideHeader && <Header />}
       {!hideBreadcrumbs && <DynamicBreadcrumbs />}
-      <main className={cn("flex-1", mainClassName)}>
+      <main className={cn("flex-1 min-h-0", mainClassName)}>
         {children}
       </main>
       {!hideFooter && <Footer />}
