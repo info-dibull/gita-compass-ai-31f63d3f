@@ -249,22 +249,6 @@
       <p>Chapter 2, Verse 47 "Karmanye Vadhikaraste Ma Phaleshu Kadachana" — You have the right to action but never to the fruits of action. This is the essence of Karma Yoga.</p>
     </div>
   </noscript>
-  <script>
-    // Unregister stale service workers once (guard prevents reload loops)
-    if ('serviceWorker' in navigator && !sessionStorage.getItem('sw-cleaned')) {
-      sessionStorage.setItem('sw-cleaned', '1');
-      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-        registrations.forEach(function(registration) {
-          registration.unregister();
-        });
-      });
-      if ('caches' in window) {
-        caches.keys().then(function(names) {
-          names.forEach(function(name) { caches.delete(name); });
-        });
-      }
-    }
-  </script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
