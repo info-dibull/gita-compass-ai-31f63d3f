@@ -250,14 +250,14 @@
     </div>
   </noscript>
   <script>
-    // Unregister any stale service workers that may be serving offline pages
-    if ('serviceWorker' in navigator) {
+    // Unregister stale service workers once (guard prevents reload loops)
+    if ('serviceWorker' in navigator && !sessionStorage.getItem('sw-cleaned')) {
+      sessionStorage.setItem('sw-cleaned', '1');
       navigator.serviceWorker.getRegistrations().then(function(registrations) {
         registrations.forEach(function(registration) {
           registration.unregister();
         });
       });
-      // Clear all caches
       if ('caches' in window) {
         caches.keys().then(function(names) {
           names.forEach(function(name) { caches.delete(name); });
