@@ -19,7 +19,7 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "As a first-time founder, imposter syndrome was real. The Gita reminded me that self-doubt is universal — even Arjuna faced it.",
+    quote: "As a first-time founder, imposter syndrome was real. The Gita reminded me that self-doubt is universal—even Arjuna faced it.",
     author: "Amit K.",
     context: "Startup Founder, Delhi",
     problem: "Self-Doubt",
@@ -66,6 +66,7 @@ export function Testimonials() {
     return () => clearInterval(timer);
   }, []);
 
+  // Show 3 testimonials on desktop: active, active+1, active+2
   const getVisibleCards = () => {
     return [0, 1, 2].map(offset => testimonials[(activeIndex + offset) % testimonials.length]);
   };
@@ -73,55 +74,61 @@ export function Testimonials() {
   const visibleCards = getVisibleCards();
 
   return (
-    <section ref={sectionRef} className="py-12 sm:py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`text-center mb-10 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2">Real Stories</p>
-          <h2 className="text-2xl md:text-4xl font-extrabold mb-2">
+    <section ref={sectionRef} className="py-16 sm:py-20 relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/20 to-background" />
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className={`text-center mb-14 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold uppercase tracking-wider mb-4">
+            Real Stories
+          </span>
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-4">
             Wisdom in <span className="text-gradient">Action</span>
           </h2>
-          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Real stories from people who found clarity through ancient teachings
           </p>
         </div>
 
         {/* Desktop: 3 cards */}
-        <div className="hidden lg:grid lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        <div className="hidden lg:grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {visibleCards.map((testimonial, i) => (
             <div
               key={`${testimonial.author}-${activeIndex}-${i}`}
               className={cn(
-                "rounded-xl border bg-card p-5 transition-all duration-300 animate-fade-in",
+                "rounded-2xl border-2 bg-card p-7 transition-all duration-500 animate-fade-in",
                 i === 0
-                  ? 'border-primary/25 shadow-md'
-                  : 'border-border/60 hover:border-primary/20 hover:shadow-sm'
+                  ? 'border-primary/30 shadow-xl shadow-primary/5 scale-[1.02]'
+                  : 'border-border/50 hover:border-primary/20 hover:shadow-lg'
               )}
-              style={{ animationDelay: `${i * 80}ms` }}
+              style={{ animationDelay: `${i * 100}ms` }}
             >
-              <div className="flex items-center justify-between mb-4">
-                <div className="p-1.5 rounded-md bg-primary/8">
-                  <Quote className="h-3.5 w-3.5 text-primary" />
+              {/* Quote icon */}
+              <div className="flex items-center justify-between mb-5">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <Quote className="h-4 w-4 text-primary" />
                 </div>
                 <div className="flex gap-0.5">
                   {Array.from({ length: testimonial.rating }).map((_, j) => (
-                    <Star key={j} className="h-3 w-3 fill-amber-400 text-amber-400" />
+                    <Star key={j} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
               </div>
 
-              <p className="text-foreground/90 text-sm leading-relaxed mb-5 line-clamp-4 italic">
+              <p className="text-foreground/90 leading-relaxed mb-6 line-clamp-4 italic">
                 "{testimonial.quote}"
               </p>
 
-              <div className="flex items-center gap-2.5 pt-3 border-t border-border/50">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center text-white font-bold text-xs">
+              <div className="flex items-center gap-3 pt-4 border-t border-border/50">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center text-white font-bold text-sm shadow-md">
                   {testimonial.author[0]}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-xs">{testimonial.author}</div>
-                  <div className="text-[10px] text-muted-foreground truncate">{testimonial.context}</div>
+                  <div className="font-semibold text-sm">{testimonial.author}</div>
+                  <div className="text-xs text-muted-foreground truncate">{testimonial.context}</div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-primary/8 text-primary text-[9px] font-bold uppercase tracking-wide shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wide shrink-0">
                   {testimonial.problem}
                 </span>
               </div>
@@ -130,57 +137,57 @@ export function Testimonials() {
         </div>
 
         {/* Mobile: single card */}
-        <div className="lg:hidden max-w-md mx-auto">
+        <div className="lg:hidden max-w-lg mx-auto">
           <div
             key={activeIndex}
-            className="rounded-xl border border-primary/20 bg-card p-5 shadow-sm animate-fade-in"
+            className="rounded-2xl border-2 border-primary/20 bg-card p-6 sm:p-8 shadow-lg animate-fade-in"
           >
-            <div className="flex items-center justify-between mb-3">
-              <div className="p-1.5 rounded-md bg-primary/8">
-                <Quote className="h-3.5 w-3.5 text-primary" />
+            <div className="flex items-center justify-between mb-4">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <Quote className="h-4 w-4 text-primary" />
               </div>
               <div className="flex gap-0.5">
                 {Array.from({ length: testimonials[activeIndex].rating }).map((_, j) => (
-                  <Star key={j} className="h-3 w-3 fill-amber-400 text-amber-400" />
+                  <Star key={j} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                 ))}
               </div>
             </div>
 
-            <p className="text-foreground/90 text-sm leading-relaxed mb-5 italic">
+            <p className="text-foreground/90 leading-relaxed mb-6 italic">
               "{testimonials[activeIndex].quote}"
             </p>
 
-            <div className="flex items-center gap-2.5 pt-3 border-t border-border/50">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center text-white font-bold text-xs">
+            <div className="flex items-center gap-3 pt-4 border-t border-border/50">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center text-white font-bold text-sm">
                 {testimonials[activeIndex].author[0]}
               </div>
               <div>
-                <div className="font-semibold text-xs">{testimonials[activeIndex].author}</div>
-                <div className="text-[10px] text-muted-foreground">{testimonials[activeIndex].context}</div>
+                <div className="font-semibold text-sm">{testimonials[activeIndex].author}</div>
+                <div className="text-xs text-muted-foreground">{testimonials[activeIndex].context}</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Dots */}
-        <div className="flex justify-center gap-1.5 mt-6">
+        <div className="flex justify-center gap-2 mt-8">
           {testimonials.map((_, index) => (
             <button
               key={index}
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "h-1.5 rounded-full transition-all duration-300",
-                index === activeIndex ? 'bg-primary w-6' : 'bg-muted-foreground/20 w-1.5 hover:bg-muted-foreground/40'
+                "h-2 rounded-full transition-all duration-300",
+                index === activeIndex ? 'bg-primary w-7' : 'bg-muted-foreground/20 w-2 hover:bg-muted-foreground/40'
               )}
             />
           ))}
         </div>
 
         {/* CTA */}
-        <div className={`text-center mt-8 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <Link to="/chat" className="inline-flex items-center gap-1.5 text-primary font-semibold text-sm hover:gap-2.5 transition-all">
+        <div className={`text-center mt-10 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+          <Link to="/chat" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
             Share your story with Krishna AI
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

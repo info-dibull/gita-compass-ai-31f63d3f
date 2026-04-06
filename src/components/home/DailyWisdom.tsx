@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { getDailyVerse } from '@/lib/api';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Sparkles, Calendar, ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -14,10 +15,10 @@ export function DailyWisdom() {
 
   if (isLoading) {
     return (
-      <section className="py-12 sm:py-16 bg-muted/40">
+      <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <div className="h-64 animate-pulse rounded-xl bg-muted" />
+          <div className="max-w-4xl mx-auto">
+            <div className="h-80 animate-pulse rounded-2xl bg-muted" />
           </div>
         </div>
       </section>
@@ -29,74 +30,82 @@ export function DailyWisdom() {
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
   return (
-    <section className="py-12 sm:py-16 bg-muted/40">
+    <section className="py-16 sm:py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/8 text-primary text-xs font-semibold mb-3">
-            <Sparkles className="h-3 w-3" />
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
+            <Sparkles className="h-4 w-4" />
             Verse of the Day
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-1">Today's Wisdom</h2>
-          <p className="text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-            <Calendar className="h-3 w-3" />{today}
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-2">Today's Wisdom</h2>
+          <p className="text-muted-foreground flex items-center justify-center gap-2">
+            <Calendar className="h-4 w-4" />{today}
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
-          <div className="rounded-xl border border-border/60 bg-card p-6 md:p-8 shadow-sm">
-            {/* Chapter badge */}
-            <div className="flex items-center justify-center gap-2 mb-5">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/8 text-primary text-xs font-semibold">
-                <BookOpen className="h-3 w-3" />
-                Chapter {shlok.chapter?.chapter_number}, Verse {shlok.verse_number}
-              </span>
-            </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="relative rounded-3xl overflow-hidden">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-amber-500/5 to-orange-500/8" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full" />
+            {/* ॐ watermark */}
+            <div className="absolute right-8 top-8 text-8xl text-primary/[0.06] font-bold select-none pointer-events-none" style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}>ॐ</div>
 
-            {/* Sanskrit text */}
-            <blockquote className="text-lg md:text-xl font-medium text-center mb-6 sanskrit leading-relaxed text-foreground/90">
-              "{shlok.sanskrit_text}"
-            </blockquote>
+            <div className="relative border-2 border-primary/20 rounded-3xl p-8 md:p-12 bg-card/80 backdrop-blur-sm">
+              {/* Chapter badge */}
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold border border-primary/20">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Chapter {shlok.chapter?.chapter_number}, Verse {shlok.verse_number}
+                </span>
+              </div>
 
-            {/* Divider */}
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="h-px w-12 bg-border" />
-              <Sparkles className="h-3 w-3 text-muted-foreground/40" />
-              <div className="h-px w-12 bg-border" />
-            </div>
+              {/* Sanskrit text */}
+              <blockquote className="text-xl md:text-2xl font-medium text-center mb-8 sanskrit leading-relaxed text-foreground/90">
+                "{shlok.sanskrit_text}"
+              </blockquote>
 
-            {/* English meaning */}
-            <p className="text-sm md:text-base text-center text-muted-foreground mb-6 max-w-xl mx-auto leading-relaxed">
-              {shlok.english_meaning}
-            </p>
+              {/* Divider */}
+              <div className="flex items-center justify-center gap-4 mb-8">
+                <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary/30" />
+                <Sparkles className="h-4 w-4 text-primary/40" />
+                <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/30" />
+              </div>
 
-            {/* Life application */}
-            {shlok.life_application && (
-              <div className="bg-muted/60 rounded-lg p-4 mb-6 border border-border/40">
-                <div className="flex items-start gap-2.5">
-                  <div className="p-1.5 rounded-md bg-primary/8 flex-shrink-0 mt-0.5">
-                    <Sparkles className="h-3 w-3 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-[10px] text-primary uppercase tracking-wider mb-1">Life Application</h4>
-                    <p className="text-foreground text-sm leading-relaxed">{shlok.life_application}</p>
+              {/* English meaning */}
+              <p className="text-base md:text-lg text-center text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+                {shlok.english_meaning}
+              </p>
+
+              {/* Life application */}
+              {shlok.life_application && (
+                <div className="bg-gradient-to-r from-primary/5 to-amber-500/5 rounded-2xl p-5 sm:p-6 mb-8 border border-primary/10">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10 flex-shrink-0 mt-0.5">
+                      <Sparkles className="h-4 w-4 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-primary uppercase tracking-wider mb-1">Life Application</h4>
+                      <p className="text-foreground leading-relaxed">{shlok.life_application}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-              <Link to={`/chapters/${shlok.chapter?.chapter_number}/verse/${shlok.verse_number}`}>
-                <Button size="sm" className="gap-1.5 bg-gradient-to-r from-primary to-amber-500 hover:opacity-90 border-0 shadow-sm text-xs font-bold">
-                  Explore This Verse
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Button>
-              </Link>
-              <ShareButtons
-                title={`Bhagavad Gita - Chapter ${shlok.chapter?.chapter_number}, Verse ${shlok.verse_number}`}
-                text={shlok.life_application || shlok.english_meaning}
-                url={`https://www.bhagavadgitagyan.com/chapters/${shlok.chapter?.chapter_number}/verse/${shlok.verse_number}`}
-              />
+              {/* Actions */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link to={`/chapters/${shlok.chapter?.chapter_number}/verse/${shlok.verse_number}`}>
+                  <Button className="gap-2 bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-500/90 border-0 shadow-lg">
+                    Explore This Verse
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <ShareButtons
+                  title={`Bhagavad Gita - Chapter ${shlok.chapter?.chapter_number}, Verse ${shlok.verse_number}`}
+                  text={shlok.life_application || shlok.english_meaning}
+                  url={`https://www.bhagavadgitagyan.com/chapters/${shlok.chapter?.chapter_number}/verse/${shlok.verse_number}`}
+                />
+              </div>
             </div>
           </div>
         </div>
