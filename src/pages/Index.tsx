@@ -32,14 +32,6 @@ const SectionSkeleton = () => (
   </div>
 );
 
-const SectionDivider = () => (
-  <div className="relative py-2">
-    <div className="absolute inset-0 flex items-center">
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-    </div>
-  </div>
-);
-
 const Index = () => {
   return (
     <Layout>
