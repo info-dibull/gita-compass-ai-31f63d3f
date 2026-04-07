@@ -24,7 +24,7 @@ export function CTASection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-20">
+    <section ref={sectionRef} className="py-10 sm:py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={cn(
           "relative overflow-hidden rounded-3xl transition-all duration-700",

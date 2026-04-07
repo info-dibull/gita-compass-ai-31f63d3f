@@ -38,7 +38,7 @@ export function FeaturedVersesCarousel() {
   if (isLoading || !verses?.length) return null;
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="py-10 md:py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-10">
           <div>

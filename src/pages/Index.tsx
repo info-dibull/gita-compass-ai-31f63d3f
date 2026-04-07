@@ -32,14 +32,6 @@ const SectionSkeleton = () => (
   </div>
 );
 
-const SectionDivider = () => (
-  <div className="relative py-2">
-    <div className="absolute inset-0 flex items-center">
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-    </div>
-  </div>
-);
-
 const Index = () => {
   return (
     <Layout>
@@ -84,71 +76,39 @@ const Index = () => {
       <HeroSection />
       
       {/* Below-the-fold content - lazy loaded with content-visibility */}
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <StatsSection />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <MoodSelector />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <HowItWorks />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <FeaturesGrid />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <ProblemCategories />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <FeaturedVersesCarousel />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <CommunityHighlights />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <Testimonials />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <DailyWisdom />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <SEOInternalLinks />
-        </Suspense>
-      </div>
-      <SectionDivider />
-      <div className="cv-auto">
-        <Suspense fallback={<SectionSkeleton />}>
-          <CTASection />
-        </Suspense>
-      </div>
+      <Suspense fallback={<SectionSkeleton />}>
+        <StatsSection />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <MoodSelector />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <HowItWorks />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <FeaturesGrid />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <ProblemCategories />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <FeaturedVersesCarousel />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <CommunityHighlights />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <Testimonials />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <DailyWisdom />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <SEOInternalLinks />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <CTASection />
+      </Suspense>
       <Suspense fallback={null}>
         <FloatingActionButton />
       </Suspense>
