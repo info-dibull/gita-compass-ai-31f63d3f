@@ -74,7 +74,7 @@ export function Testimonials() {
   const visibleCards = getVisibleCards();
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-20 relative overflow-hidden">
+    <section ref={sectionRef} className="py-10 sm:py-12 relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-muted/20 to-background" />
 

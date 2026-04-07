@@ -53,7 +53,7 @@ export function StatsSection() {
   ];
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-20 relative">
+    <section ref={sectionRef} className="py-10 sm:py-12 relative">
       <div className="absolute inset-0 bg-gradient-to-b from-muted/40 to-transparent" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="max-w-5xl mx-auto">
