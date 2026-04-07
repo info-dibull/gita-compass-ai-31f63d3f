@@ -10,12 +10,26 @@ import { setAdminCache, getAdminCache } from '@/lib/adminAuth';
 async function verifyAdminViaRest(userId: string, accessToken: string): Promise<boolean> {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
   const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  const resp = await fetch(
-    `${supabaseUrl}/rest/v1/user_roles?select=role&user_id=eq.${userId}&role=eq.admin`,
-    { headers: { 'apikey': apiKey, 'Authorization': `Bearer ${accessToken}` } }
-  );
-  const data = await resp.json();
-  return Array.isArray(data) && data.length > 0;
+  
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  
+  try {
+    const resp = await fetch(
+      `${supabaseUrl}/rest/v1/user_roles?select=role&user_id=eq.${userId}&role=eq.admin`,
+      { 
+        headers: { 'apikey': apiKey, 'Authorization': `Bearer ${accessToken}` },
+        signal: controller.signal,
+      }
+    );
+    clearTimeout(timeout);
+    const data = await resp.json();
+    return Array.isArray(data) && data.length > 0;
+  } catch (err) {
+    clearTimeout(timeout);
+    console.error('Admin verification fetch failed:', err);
+    return false;
+  }
 }
 
 export default function AdminLoginPage() {
@@ -26,24 +40,31 @@ export default function AdminLoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
 
-  // If already authenticated as admin, redirect immediately
   useEffect(() => {
+    let cancelled = false;
     const checkExisting = async () => {
       const cache = getAdminCache();
       if (cache?.verified) {
         navigate('/admin', { replace: true });
         return;
       }
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        const isAdmin = await verifyAdminViaRest(session.user.id, session.access_token);
-        if (isAdmin) {
-          setAdminCache(session.user.id);
-          navigate('/admin', { replace: true });
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (cancelled) return;
+        if (session?.user) {
+          const isAdmin = await verifyAdminViaRest(session.user.id, session.access_token);
+          if (cancelled) return;
+          if (isAdmin) {
+            setAdminCache(session.user.id);
+            navigate('/admin', { replace: true });
+          }
         }
+      } catch (err) {
+        console.error('Existing session check failed:', err);
       }
     };
     checkExisting();
+    return () => { cancelled = true; };
   }, [navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -64,7 +85,6 @@ export default function AdminLoginPage() {
       const session = data.session;
       if (!session?.user) throw new Error('No session returned');
 
-      // Verify admin role BEFORE navigating
       const isAdmin = await verifyAdminViaRest(session.user.id, session.access_token);
       if (!isAdmin) {
         setError('Access denied. You do not have admin privileges.');
@@ -73,8 +93,8 @@ export default function AdminLoginPage() {
         return;
       }
 
-      // Set cache so AdminAuthContext picks it up instantly
       setAdminCache(session.user.id);
+      setIsLoading(false);
       navigate('/admin', { replace: true });
     } catch (err: any) {
       console.error('Admin login error:', err);
