@@ -2,45 +2,49 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import {
-  BookOpen,
-  MessageCircle,
-  Menu,
-  X,
-  Home,
-  Grid3X3,
-  Heart,
-  CalendarDays,
-  Download,
-  Search,
-  Moon,
-  Sun,
-  ChevronDown,
-  LogOut,
-  Settings,
-  Award,
-  Bookmark,
-  Sparkles,
-  ArrowRight,
-  TrendingUp,
-  FileText,
-  Compass,
-  Clock,
-  Flame,
-  ChevronRight,
-  Zap,
-  LayoutDashboard,
-  Star,
-  Bell,
-  Users,
-  Palette,
-  ExternalLink,
-  Quote,
+  BookOpen, MessageCircle, Menu, X, Home, Grid3X3, Heart,
+  CalendarDays, Download, Search, Moon, Sun, ChevronDown,
+  LogOut, Settings, Award, Bookmark, Sparkles, ArrowRight,
+  TrendingUp, FileText, Compass, Clock, Flame, ChevronRight,
+  Zap, LayoutDashboard, Star, Bell, Users, Quote, Gift,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import { cn } from '@/lib/utils';
 import { getSettingByKey } from '@/lib/adminSettings';
 import { supabase } from '@/integrations/supabase/client';
+
+// ========================= ANNOUNCEMENT BAR =========================
+function AnnouncementBar({ visible }: { visible: boolean }) {
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed || !visible) return null;
+
+  return (
+    <div className="relative bg-gradient-to-r from-primary via-amber-500 to-orange-500 text-white overflow-hidden">
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjEpIi8+PC9zdmc+')] opacity-30" />
+      <div className="container mx-auto px-4 flex items-center justify-center gap-3 py-2 relative z-10">
+        <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+        <p className="text-xs sm:text-sm font-medium truncate">
+          <span className="font-bold">New:</span> Talk to Krishna AI — Get personalized Gita wisdom instantly
+        </p>
+        <Link
+          to="/chat"
+          className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-xs font-bold transition-colors backdrop-blur-sm"
+        >
+          Try Now <ArrowRight className="h-3 w-3" />
+        </Link>
+        <button
+          onClick={() => setDismissed(true)}
+          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/20 transition-colors"
+          aria-label="Dismiss"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 // ========================= LAZY MEGA MENU DATA =========================
 function useMegaMenuData(enabled: boolean) {
@@ -192,7 +196,6 @@ function HeaderSearch({ onClose }: { onClose: () => void }) {
 
 // ========================= ANIMATED MEGA MENU =========================
 function ChaptersMegaMenu({ chapters, onClose, onMouseEnter }: { chapters: any[]; onClose: () => void; onMouseEnter?: () => void }) {
-  // Featured chapters
   const featured = chapters.filter(c => [1, 2, 11, 18].includes(c.chapter_number));
 
   return (
@@ -204,7 +207,6 @@ function ChaptersMegaMenu({ chapters, onClose, onMouseEnter }: { chapters: any[]
     >
       <div className="h-[2px] bg-gradient-to-r from-primary via-amber-500 to-orange-400" />
       <div className="grid grid-cols-[1fr_260px] divide-x divide-border/15">
-        {/* Left: All chapters grid */}
         <div className="p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-foreground/80 flex items-center gap-2">
@@ -236,7 +238,6 @@ function ChaptersMegaMenu({ chapters, onClose, onMouseEnter }: { chapters: any[]
           </div>
         </div>
 
-        {/* Right: Featured sidebar */}
         <div className="p-5 bg-gradient-to-b from-primary/[0.02] to-amber-500/[0.02]">
           <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest mb-3 flex items-center gap-1.5">
             <Star className="h-3 w-3 text-amber-400 fill-amber-400" /> Must Read
@@ -283,7 +284,6 @@ function ProblemsMegaMenu({ problems, onClose, onMouseEnter }: { problems: any[]
     'Heart': '❤️', 'User': '👤', 'Flame': '🔥', 'GitBranch': '🌿', 'Wallet': '💰',
   };
 
-  // Group by category
   const categories = problems.reduce((acc: Record<string, any[]>, p: any) => {
     const cat = p.category || 'Other';
     if (!acc[cat]) acc[cat] = [];
@@ -315,7 +315,7 @@ function ProblemsMegaMenu({ problems, onClose, onMouseEnter }: { problems: any[]
             <div key={cat}>
               <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest mb-2 px-1">{cat}</p>
               <div className="grid grid-cols-2 gap-0.5">
-                {items.map((p: any, i: number) => (
+                {items.map((p: any) => (
                   <Link
                     key={p.slug}
                     to={`/problems/${p.slug}`}
@@ -547,7 +547,6 @@ function MobileMenu({
   signOut: () => void;
 }) {
   const location = useLocation();
-  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   const isActive = (href: string) => {
     if (href === '/') return location.pathname === '/';
@@ -574,25 +573,15 @@ function MobileMenu({
 
   return (
     <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-40 bg-foreground/40 backdrop-blur-md lg:hidden"
-        onClick={onClose}
-      />
-
-      {/* Bottom sheet */}
+      <div className="fixed inset-0 z-40 bg-foreground/40 backdrop-blur-md lg:hidden" onClick={onClose} />
       <div className="fixed inset-x-0 bottom-0 z-50 lg:hidden mobile-sheet-enter" style={{ maxHeight: '92dvh' }}>
         <div className="bg-card rounded-t-3xl border-t border-x border-border/30 shadow-2xl overflow-hidden" style={{ boxShadow: '0 -25px 60px -12px hsl(var(--foreground) / 0.15)' }}>
-          {/* Drag handle */}
           <div className="flex justify-center pt-3 pb-2">
             <div className="w-10 h-1 rounded-full bg-border/60" />
           </div>
-
-          {/* Gradient accent */}
           <div className="h-[2px] bg-gradient-to-r from-primary via-amber-500 to-orange-500 mx-4 rounded-full" />
 
           <div className="overflow-y-auto" style={{ maxHeight: 'calc(92dvh - 40px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 16px)' }}>
-            {/* User section */}
             <div className="p-4 pb-3">
               {user ? (
                 <div className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-primary/[0.04] to-amber-500/[0.03] border border-border/20">
@@ -620,7 +609,6 @@ function MobileMenu({
               )}
             </div>
 
-            {/* Primary nav - large touch targets */}
             <nav className="px-4">
               <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest px-1 mb-2">Navigate</p>
               <div className="space-y-0.5">
@@ -659,7 +647,6 @@ function MobileMenu({
               </div>
             </nav>
 
-            {/* Explore section with icons */}
             <div className="px-4 mt-4">
               <p className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest px-1 mb-2">Explore More</p>
               <div className="grid grid-cols-2 gap-2">
@@ -682,9 +669,7 @@ function MobileMenu({
               </div>
             </div>
 
-            {/* Quick actions row */}
             <div className="px-4 mt-4 flex gap-2">
-              {/* Dark mode toggle */}
               <button
                 onClick={() => {
                   const html = document.documentElement;
@@ -719,7 +704,6 @@ function MobileMenu({
               )}
             </div>
 
-            {/* Sign out */}
             {user && (
               <div className="px-4 mt-3 mb-2">
                 <button
@@ -750,7 +734,6 @@ export function Header() {
   const { isInstallable, isInstalled, promptInstall } = useInstallPrompt();
   const location = useLocation();
 
-  // Only fetch mega menu data when user actually hovers
   const [megaMenuRequested, setMegaMenuRequested] = useState(false);
   const { chapters, problems } = useMegaMenuData(megaMenuRequested);
 
@@ -817,18 +800,25 @@ export function Header() {
 
   return (
     <>
+      {/* Announcement Bar */}
+      <AnnouncementBar visible={!scrolled} />
+
       <header
         className={cn(
           "sticky top-0 z-50 w-full transition-all duration-300",
           scrolled
-            ? "header-scrolled"
+            ? "header-scrolled shadow-lg shadow-foreground/[0.03]"
             : "bg-background/50 backdrop-blur-sm"
         )}
       >
-        {/* Main nav bar */}
+        {/* Gradient top border on scroll */}
+        {scrolled && (
+          <div className="h-[2px] bg-gradient-to-r from-primary via-amber-500 to-orange-500" />
+        )}
+
         <div className="container mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-[72px]">
-            {/* Logo - upgraded */}
+          <div className="flex items-center justify-between h-[68px]">
+            {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group" aria-label="Bhagavad Gita Gyan Home">
               <div className="relative">
                 <img
@@ -847,7 +837,7 @@ export function Header() {
               </div>
             </Link>
 
-            {/* Desktop Nav - animated underline style */}
+            {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-0.5">
               {navigation.map((item) => {
                 const active = isActive(item.href);
@@ -871,7 +861,6 @@ export function Header() {
                           "h-3 w-3 text-muted-foreground/40 transition-all duration-200",
                           megaMenu === item.mega && "rotate-180 text-primary"
                         )} />
-                        {/* Active indicator */}
                         <span className={cn(
                           "absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-primary to-amber-500 transition-all duration-300",
                           active ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"
@@ -916,19 +905,18 @@ export function Header() {
 
             {/* Right actions */}
             <div className="flex items-center gap-1.5">
-              {/* Search trigger with kbd hint */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-2 p-2.5 rounded-xl hover:bg-muted transition-all duration-200 group"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-muted border border-transparent hover:border-border/30 transition-all duration-200 group"
                 aria-label="Search"
               >
                 <Search className="h-[18px] w-[18px] text-muted-foreground/60 group-hover:text-foreground transition-colors" />
+                <span className="hidden xl:inline text-xs text-muted-foreground/40 font-medium">Search...</span>
                 <kbd className="hidden xl:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-muted/80 text-muted-foreground/40 text-[10px] font-mono border border-border/30">
                   ⌘K
                 </kbd>
               </button>
 
-              {/* Dark mode toggle */}
               <button
                 onClick={() => {
                   const html = document.documentElement;
@@ -943,12 +931,10 @@ export function Header() {
                 <Moon className="h-[18px] w-[18px] text-muted-foreground/60 group-hover:text-foreground transition-colors dark:hidden" />
               </button>
 
-              {/* Notifications - desktop */}
               <div className="hidden lg:block">
                 <NotificationDropdown />
               </div>
 
-              {/* Install */}
               {isInstallable && !isInstalled && (
                 <button
                   onClick={promptInstall}
@@ -959,20 +945,18 @@ export function Header() {
                 </button>
               )}
 
-              {/* Auth */}
               {!loading && (
                 user ? (
                   <UserAvatarMenu user={user} onSignOut={signOut} />
                 ) : (
                   <Link to="/auth">
-                    <Button size="sm" variant="outline" className="h-9 px-4 rounded-xl text-sm font-medium border-border/50 hover:bg-primary/5 hover:text-primary hover:border-primary/30 transition-all">
+                    <Button size="sm" className="h-9 px-5 rounded-xl text-sm font-semibold bg-gradient-to-r from-primary to-amber-500 text-white hover:shadow-lg hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all border-0">
                       Sign In
                     </Button>
                   </Link>
                 )
               )}
 
-              {/* Mobile menu button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className={cn(
@@ -987,10 +971,8 @@ export function Header() {
           </div>
         </div>
 
-        {/* Sub-navigation - visible on scroll */}
         <SubNavigation scrolled={scrolled} />
 
-        {/* Mega Menu */}
         {megaMenu === 'chapters' && (
           <ChaptersMegaMenu
             chapters={chapters}
@@ -1007,7 +989,6 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile Bottom Sheet Menu */}
       <MobileMenu
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
@@ -1019,7 +1000,6 @@ export function Header() {
         signOut={signOut}
       />
 
-      {/* Search overlay */}
       {searchOpen && <HeaderSearch onClose={() => setSearchOpen(false)} />}
     </>
   );
