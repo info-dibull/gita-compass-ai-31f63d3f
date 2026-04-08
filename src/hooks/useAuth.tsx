@@ -25,23 +25,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Set up auth state listener first
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        // console.log('useAuth: onAuthStateChange', { event, userId: session?.user?.id });
+      (_event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
-        setLoading(false); // Unblock app immediately
+        setLoading(false);
 
         if (session?.user) {
-          // Fetch profile asynchronously
-          const { data, error } = await supabase
+          // Fire-and-forget: do NOT await inside onAuthStateChange
+          supabase
             .from('profiles')
             .select('*')
             .eq('user_id', session.user.id)
-            .single();
-
-          if (!error && data) {
-            setProfile(data as Profile | null);
-          }
+            .single()
+            .then(({ data, error }) => {
+              if (!error && data) {
+                setProfile(data as Profile | null);
+              }
+            });
         } else {
           setProfile(null);
         }

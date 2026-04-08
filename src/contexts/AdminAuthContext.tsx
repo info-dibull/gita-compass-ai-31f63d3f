@@ -120,11 +120,11 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
             }
         };
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
             if (!mountedRef.current) return;
             initializedRef.current = true;
 
-            if (event === 'SIGNED_OUT') {
+            if (_event === 'SIGNED_OUT') {
                 setUser(null);
                 setIsAdmin(false);
                 setIsReady(false);
@@ -134,7 +134,8 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
                 return;
             }
 
-            await handleSession(session);
+            // Fire-and-forget: do NOT await inside onAuthStateChange
+            handleSession(session);
         });
 
         // Safety timeout: if no auth event received within 4s, stop loading
