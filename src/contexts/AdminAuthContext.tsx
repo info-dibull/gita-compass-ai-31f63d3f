@@ -60,6 +60,7 @@ export function AdminAuthProvider({ children }: { children: React.ReactNode }) {
         if (cache && cache.verified) {
             setIsAdmin(true);
             setIsReady(true);
+            setIsLoading(false);
         }
     }, []);
 
