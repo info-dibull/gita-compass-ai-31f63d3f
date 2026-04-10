@@ -149,7 +149,7 @@ export function HeroSection() {
 
             {/* Headline */}
             <h1 className="animate-fade-in animation-delay-200 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] mb-6 tracking-tight">
-              <span className="text-foreground"> wisdom.</span>
+              <span className="text-foreground">Ancient wisdom..</span>
               <br />
               <span className="bg-gradient-to-r from-primary via-amber-500 to-orange-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-shift">Modern problems.</span>
             </h1>
