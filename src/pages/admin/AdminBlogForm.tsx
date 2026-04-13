@@ -18,7 +18,9 @@ import {
   ArrowLeft, Save, Loader2, X, Sparkles, Wand2, RefreshCw,
   Upload, ImageIcon, Trash2, Eye, Edit3, Clock, Globe,
   FileText, Hash, Calendar, Search, CheckCircle, AlertCircle,
-  Type, AlignLeft, BarChart3, Zap
+  Type, AlignLeft, BarChart3, Zap, Bold, Italic, Strikethrough,
+  Heading1, Heading2, Heading3, List, ListOrdered, Quote, Code,
+  Link, Image, Minus, Table, Undo2, Redo2
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -136,6 +138,102 @@ function ContentStats({ content }: { content: string }) {
   );
 }
 
+// --- Rich Text Toolbar ---
+interface ToolbarAction {
+  icon: React.ReactNode;
+  label: string;
+  prefix: string;
+  suffix: string;
+  block?: boolean;
+  placeholder?: string;
+}
+
+function RichTextToolbar({ textareaRef, value, onChange }: {
+  textareaRef: React.RefObject<HTMLTextAreaElement>;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const applyFormat = (action: ToolbarAction) => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const selected = value.substring(start, end);
+    const text = selected || action.placeholder || 'text';
+
+    let newValue: string;
+    let newCursorStart: number;
+    let newCursorEnd: number;
+
+    if (action.block) {
+      // For block-level: ensure we're on a new line
+      const before = value.substring(0, start);
+      const after = value.substring(end);
+      const needsNewlineBefore = before.length > 0 && !before.endsWith('\n');
+      const prefix = (needsNewlineBefore ? '\n' : '') + action.prefix;
+      newValue = before + prefix + text + action.suffix + after;
+      newCursorStart = before.length + prefix.length;
+      newCursorEnd = newCursorStart + text.length;
+    } else {
+      const before = value.substring(0, start);
+      const after = value.substring(end);
+      newValue = before + action.prefix + text + action.suffix + after;
+      newCursorStart = start + action.prefix.length;
+      newCursorEnd = newCursorStart + text.length;
+    }
+
+    onChange(newValue);
+    // Restore cursor position after React re-render
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(newCursorStart, newCursorEnd);
+    });
+  };
+
+  const actions: (ToolbarAction | 'sep')[] = [
+    { icon: <Bold className="h-3.5 w-3.5" />, label: 'Bold', prefix: '**', suffix: '**', placeholder: 'bold text' },
+    { icon: <Italic className="h-3.5 w-3.5" />, label: 'Italic', prefix: '_', suffix: '_', placeholder: 'italic text' },
+    { icon: <Strikethrough className="h-3.5 w-3.5" />, label: 'Strikethrough', prefix: '~~', suffix: '~~', placeholder: 'strikethrough' },
+    'sep',
+    { icon: <Heading1 className="h-3.5 w-3.5" />, label: 'Heading 1', prefix: '# ', suffix: '', block: true, placeholder: 'Heading 1' },
+    { icon: <Heading2 className="h-3.5 w-3.5" />, label: 'Heading 2', prefix: '## ', suffix: '', block: true, placeholder: 'Heading 2' },
+    { icon: <Heading3 className="h-3.5 w-3.5" />, label: 'Heading 3', prefix: '### ', suffix: '', block: true, placeholder: 'Heading 3' },
+    'sep',
+    { icon: <List className="h-3.5 w-3.5" />, label: 'Bullet List', prefix: '- ', suffix: '', block: true, placeholder: 'List item' },
+    { icon: <ListOrdered className="h-3.5 w-3.5" />, label: 'Numbered List', prefix: '1. ', suffix: '', block: true, placeholder: 'List item' },
+    { icon: <Quote className="h-3.5 w-3.5" />, label: 'Blockquote', prefix: '> ', suffix: '', block: true, placeholder: 'Quote' },
+    'sep',
+    { icon: <Code className="h-3.5 w-3.5" />, label: 'Inline Code', prefix: '`', suffix: '`', placeholder: 'code' },
+    { icon: <Link className="h-3.5 w-3.5" />, label: 'Link', prefix: '[', suffix: '](url)', placeholder: 'link text' },
+    { icon: <Image className="h-3.5 w-3.5" />, label: 'Image', prefix: '![', suffix: '](image-url)', placeholder: 'alt text' },
+    { icon: <Minus className="h-3.5 w-3.5" />, label: 'Horizontal Rule', prefix: '\n---\n', suffix: '', block: true, placeholder: '' },
+    { icon: <Table className="h-3.5 w-3.5" />, label: 'Table', prefix: '| Header 1 | Header 2 | Header 3 |\n| --- | --- | --- |\n| ', suffix: ' | Cell 2 | Cell 3 |', block: true, placeholder: 'Cell 1' },
+  ];
+
+  return (
+    <div className="flex items-center gap-0.5 flex-wrap border border-border rounded-t-lg bg-muted/30 px-2 py-1.5">
+      {actions.map((action, i) => {
+        if (action === 'sep') return <Separator key={`sep-${i}`} orientation="vertical" className="h-5 mx-1" />;
+        return (
+          <Tooltip key={action.label}>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={() => applyFormat(action)}
+                className="p-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {action.icon}
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="text-xs">{action.label}</TooltipContent>
+          </Tooltip>
+        );
+      })}
+    </div>
+  );
+}
+
+
 // --- SEO Score ---
 function SEOScore({ form }: { form: BlogFormData }) {
   const checks = useMemo(() => {
@@ -213,6 +311,7 @@ export default function AdminBlogForm() {
   const [keywordInput, setKeywordInput] = useState('');
   const [regenerating, setRegenerating] = useState<string | null>(null);
   const [contentTab, setContentTab] = useState<'write' | 'preview'>('write');
+  const contentRef = useRef<HTMLTextAreaElement>(null);
 
   // AI generation state
   const [aiTopic, setAiTopic] = useState('');
@@ -510,8 +609,21 @@ export default function AdminBlogForm() {
                   </div>
 
                   {contentTab === 'write' ? (
-                    <Textarea value={form.content} onChange={e => setForm(prev => ({ ...prev, content: e.target.value }))}
-                      placeholder="Write your blog post in Markdown..." rows={22} className="font-mono text-sm leading-relaxed" />
+                    <div>
+                      <RichTextToolbar
+                        textareaRef={contentRef}
+                        value={form.content}
+                        onChange={v => setForm(prev => ({ ...prev, content: v }))}
+                      />
+                      <Textarea
+                        ref={contentRef}
+                        value={form.content}
+                        onChange={e => setForm(prev => ({ ...prev, content: e.target.value }))}
+                        placeholder="Write your blog post in Markdown..."
+                        rows={22}
+                        className="font-mono text-sm leading-relaxed rounded-t-none border-t-0"
+                      />
+                    </div>
                   ) : (
                     <div className="min-h-[400px] max-h-[600px] overflow-y-auto border rounded-lg p-5 bg-background prose prose-sm dark:prose-invert max-w-none">
                       {form.content ? (
