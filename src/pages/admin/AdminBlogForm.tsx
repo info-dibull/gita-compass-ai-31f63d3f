@@ -370,6 +370,56 @@ export default function AdminBlogForm() {
   const [regenerating, setRegenerating] = useState<string | null>(null);
   const [contentTab, setContentTab] = useState<'write' | 'preview'>('write');
   const contentRef = useRef<HTMLTextAreaElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleContentChange = useCallback((v: string) => {
+    setForm(prev => ({ ...prev, content: v }));
+  }, []);
+
+  const undoRedo = useUndoRedo(form.content, handleContentChange);
+
+  // Push to undo history on content changes (debounced via effect)
+  const contentForHistory = form.content;
+  useEffect(() => {
+    const timer = setTimeout(() => undoRedo.pushState(contentForHistory), 500);
+    return () => clearTimeout(timer);
+  }, [contentForHistory, undoRedo.pushState]);
+
+  // Image drag-and-drop handler
+  const handleDrop = useCallback(async (e: React.DragEvent<HTMLTextAreaElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    if (files.length === 0) return;
+
+    for (const file of files) {
+      if (file.size > 5 * 1024 * 1024) { toast.error(`${file.name} exceeds 5MB`); continue; }
+      const ext = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      toast.loading(`Uploading ${file.name}...`, { id: fileName });
+      const { error } = await supabase.storage.from('blog-images').upload(fileName, file, { cacheControl: '31536000', upsert: false });
+      if (error) { toast.error(`Upload failed: ${error.message}`, { id: fileName }); continue; }
+      const { data: urlData } = supabase.storage.from('blog-images').getPublicUrl(fileName);
+      const markdownImg = `\n![${file.name}](${urlData.publicUrl})\n`;
+      const ta = contentRef.current;
+      const pos = ta ? ta.selectionStart : form.content.length;
+      const newContent = form.content.substring(0, pos) + markdownImg + form.content.substring(pos);
+      setForm(prev => ({ ...prev, content: newContent }));
+      toast.success(`Image inserted!`, { id: fileName });
+    }
+  }, [form.content]);
+
+  // Keyboard shortcuts for undo/redo
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      undoRedo.undo();
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey))) {
+      e.preventDefault();
+      undoRedo.redo();
+    }
+  }, [undoRedo]);
 
   // AI generation state
   const [aiTopic, setAiTopic] = useState('');
