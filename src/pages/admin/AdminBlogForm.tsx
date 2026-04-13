@@ -717,20 +717,38 @@ export default function AdminBlogForm() {
                   </div>
 
                   {contentTab === 'write' ? (
-                    <div>
+                    <div className="relative">
                       <RichTextToolbar
                         textareaRef={contentRef}
                         value={form.content}
-                        onChange={v => setForm(prev => ({ ...prev, content: v }))}
+                        onChange={handleContentChange}
+                        onUndo={undoRedo.undo}
+                        onRedo={undoRedo.redo}
+                        canUndo={undoRedo.canUndo}
+                        canRedo={undoRedo.canRedo}
                       />
-                      <Textarea
-                        ref={contentRef}
-                        value={form.content}
-                        onChange={e => setForm(prev => ({ ...prev, content: e.target.value }))}
-                        placeholder="Write your blog post in Markdown..."
-                        rows={22}
-                        className="font-mono text-sm leading-relaxed rounded-t-none border-t-0"
-                      />
+                      <div className="relative">
+                        <Textarea
+                          ref={contentRef}
+                          value={form.content}
+                          onChange={e => handleContentChange(e.target.value)}
+                          onKeyDown={handleKeyDown}
+                          onDrop={handleDrop}
+                          onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
+                          onDragLeave={() => setIsDragging(false)}
+                          placeholder="Write your blog post in Markdown... or drag & drop images here"
+                          rows={22}
+                          className={`font-mono text-sm leading-relaxed rounded-t-none border-t-0 transition-colors ${isDragging ? 'border-primary bg-primary/5 border-2 border-dashed' : ''}`}
+                        />
+                        {isDragging && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-primary/5 border-2 border-dashed border-primary rounded-b-lg pointer-events-none">
+                            <div className="flex flex-col items-center gap-2 text-primary">
+                              <Upload className="h-8 w-8" />
+                              <span className="font-medium text-sm">Drop images here to insert</span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   ) : (
                     <div className="min-h-[400px] max-h-[600px] overflow-y-auto border rounded-lg p-5 bg-background prose prose-sm dark:prose-invert max-w-none">
