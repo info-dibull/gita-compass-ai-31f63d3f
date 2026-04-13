@@ -1,0 +1,1 @@
+UPDATE admin_settings SET value = '', updated_at = now() WHERE key = 'gemini_api_key';
