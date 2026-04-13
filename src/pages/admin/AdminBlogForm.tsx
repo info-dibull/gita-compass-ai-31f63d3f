@@ -609,8 +609,21 @@ export default function AdminBlogForm() {
                   </div>
 
                   {contentTab === 'write' ? (
-                    <Textarea value={form.content} onChange={e => setForm(prev => ({ ...prev, content: e.target.value }))}
-                      placeholder="Write your blog post in Markdown..." rows={22} className="font-mono text-sm leading-relaxed" />
+                    <div>
+                      <RichTextToolbar
+                        textareaRef={contentRef}
+                        value={form.content}
+                        onChange={v => setForm(prev => ({ ...prev, content: v }))}
+                      />
+                      <Textarea
+                        ref={contentRef}
+                        value={form.content}
+                        onChange={e => setForm(prev => ({ ...prev, content: e.target.value }))}
+                        placeholder="Write your blog post in Markdown..."
+                        rows={22}
+                        className="font-mono text-sm leading-relaxed rounded-t-none border-t-0"
+                      />
+                    </div>
                   ) : (
                     <div className="min-h-[400px] max-h-[600px] overflow-y-auto border rounded-lg p-5 bg-background prose prose-sm dark:prose-invert max-w-none">
                       {form.content ? (
