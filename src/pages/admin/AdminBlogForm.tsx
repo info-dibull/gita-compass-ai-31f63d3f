@@ -138,6 +138,43 @@ function ContentStats({ content }: { content: string }) {
   );
 }
 
+// --- Undo/Redo Hook ---
+function useUndoRedo(value: string, onChange: (v: string) => void) {
+  const historyRef = useRef<string[]>([value]);
+  const indexRef = useRef(0);
+  const lastPushedRef = useRef(value);
+
+  const pushState = useCallback((v: string) => {
+    if (v === lastPushedRef.current) return;
+    const newHistory = historyRef.current.slice(0, indexRef.current + 1);
+    newHistory.push(v);
+    if (newHistory.length > 50) newHistory.shift();
+    historyRef.current = newHistory;
+    indexRef.current = newHistory.length - 1;
+    lastPushedRef.current = v;
+  }, []);
+
+  const undo = useCallback(() => {
+    if (indexRef.current > 0) {
+      indexRef.current--;
+      const v = historyRef.current[indexRef.current];
+      lastPushedRef.current = v;
+      onChange(v);
+    }
+  }, [onChange]);
+
+  const redo = useCallback(() => {
+    if (indexRef.current < historyRef.current.length - 1) {
+      indexRef.current++;
+      const v = historyRef.current[indexRef.current];
+      lastPushedRef.current = v;
+      onChange(v);
+    }
+  }, [onChange]);
+
+  return { pushState, undo, redo, canUndo: indexRef.current > 0, canRedo: indexRef.current < historyRef.current.length - 1 };
+}
+
 // --- Rich Text Toolbar ---
 interface ToolbarAction {
   icon: React.ReactNode;
@@ -148,10 +185,14 @@ interface ToolbarAction {
   placeholder?: string;
 }
 
-function RichTextToolbar({ textareaRef, value, onChange }: {
+function RichTextToolbar({ textareaRef, value, onChange, onUndo, onRedo, canUndo, canRedo }: {
   textareaRef: React.RefObject<HTMLTextAreaElement>;
   value: string;
   onChange: (v: string) => void;
+  onUndo: () => void;
+  onRedo: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
 }) {
   const applyFormat = (action: ToolbarAction) => {
     const ta = textareaRef.current;
@@ -166,7 +207,6 @@ function RichTextToolbar({ textareaRef, value, onChange }: {
     let newCursorEnd: number;
 
     if (action.block) {
-      // For block-level: ensure we're on a new line
       const before = value.substring(0, start);
       const after = value.substring(end);
       const needsNewlineBefore = before.length > 0 && !before.endsWith('\n');
@@ -183,7 +223,6 @@ function RichTextToolbar({ textareaRef, value, onChange }: {
     }
 
     onChange(newValue);
-    // Restore cursor position after React re-render
     requestAnimationFrame(() => {
       ta.focus();
       ta.setSelectionRange(newCursorStart, newCursorEnd);
@@ -212,6 +251,25 @@ function RichTextToolbar({ textareaRef, value, onChange }: {
 
   return (
     <div className="flex items-center gap-0.5 flex-wrap border border-border rounded-t-lg bg-muted/30 px-2 py-1.5">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button type="button" onClick={onUndo} disabled={!canUndo}
+            className="p-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+            <Undo2 className="h-3.5 w-3.5" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="top" className="text-xs">Undo (Ctrl+Z)</TooltipContent>
+      </Tooltip>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button type="button" onClick={onRedo} disabled={!canRedo}
+            className="p-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+            <Redo2 className="h-3.5 w-3.5" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="top" className="text-xs">Redo (Ctrl+Y)</TooltipContent>
+      </Tooltip>
+      <Separator orientation="vertical" className="h-5 mx-1" />
       {actions.map((action, i) => {
         if (action === 'sep') return <Separator key={`sep-${i}`} orientation="vertical" className="h-5 mx-1" />;
         return (
