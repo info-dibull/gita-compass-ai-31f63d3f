@@ -311,6 +311,7 @@ export default function AdminBlogForm() {
   const [keywordInput, setKeywordInput] = useState('');
   const [regenerating, setRegenerating] = useState<string | null>(null);
   const [contentTab, setContentTab] = useState<'write' | 'preview'>('write');
+  const contentRef = useRef<HTMLTextAreaElement>(null);
 
   // AI generation state
   const [aiTopic, setAiTopic] = useState('');
