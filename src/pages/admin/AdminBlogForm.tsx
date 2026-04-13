@@ -18,7 +18,9 @@ import {
   ArrowLeft, Save, Loader2, X, Sparkles, Wand2, RefreshCw,
   Upload, ImageIcon, Trash2, Eye, Edit3, Clock, Globe,
   FileText, Hash, Calendar, Search, CheckCircle, AlertCircle,
-  Type, AlignLeft, BarChart3, Zap
+  Type, AlignLeft, BarChart3, Zap, Bold, Italic, Strikethrough,
+  Heading1, Heading2, Heading3, List, ListOrdered, Quote, Code,
+  Link, Image, Minus, Table, Undo2, Redo2
 } from 'lucide-react';
 import { toast } from 'sonner';
 
