@@ -136,7 +136,7 @@ function ContentStats({ content }: { content: string }) {
       <span className="flex items-center gap-1"><Hash className="h-3 w-3" /> {stats.headings} headings</span>
     </div>
   );
-
+}
 
 // --- Rich Text Toolbar ---
 interface ToolbarAction {
