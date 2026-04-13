@@ -42,6 +42,49 @@ function generateSlug(title: string): string {
     .slice(0, 80);
 }
 
+// Robust JSON extraction from AI responses
+function extractJsonFromResponse(response: string): unknown {
+  let cleaned = response
+    .replace(/```json\s*/gi, "")
+    .replace(/```\s*/g, "")
+    .trim();
+
+  const jsonStart = cleaned.search(/[\{\[]/);
+  const lastBrace = cleaned.lastIndexOf('}');
+  const lastBracket = cleaned.lastIndexOf(']');
+
+  if (jsonStart === -1) {
+    throw new Error("No JSON object found in response");
+  }
+
+  const isArray = cleaned[jsonStart] === '[';
+  const jsonEnd = isArray ? lastBracket : lastBrace;
+
+  if (jsonEnd === -1 || jsonEnd < jsonStart) {
+    throw new Error("Incomplete JSON in response");
+  }
+
+  cleaned = cleaned.substring(jsonStart, jsonEnd + 1);
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Fix common LLM issues
+    cleaned = cleaned
+      .replace(/,\s*}/g, "}")
+      .replace(/,\s*]/g, "]")
+      .replace(/[\x00-\x1F\x7F]/g, " ")
+      .replace(/\n/g, "\\n")
+      .replace(/\t/g, "\\t");
+
+    try {
+      return JSON.parse(cleaned);
+    } catch {
+      throw new Error("Failed to parse JSON from AI response");
+    }
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -85,6 +128,8 @@ serve(async (req) => {
     const weekNum = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
     const topic = availableTopics[weekNum % availableTopics.length];
 
+    console.log(`Auto-blog: Generating post for topic: "${topic}"`);
+
     // Call admin-ai-generate to create the blog post
     const aiResponse = await fetch(`${SUPABASE_URL}/functions/v1/admin-ai-generate`, {
       method: "POST",
@@ -102,22 +147,35 @@ serve(async (req) => {
 
     if (!aiResponse.ok) {
       const errText = await aiResponse.text();
+      console.error(`AI generation failed: ${aiResponse.status}`, errText);
       throw new Error(`AI generation failed: ${aiResponse.status} ${errText}`);
     }
 
     const aiData = await aiResponse.json();
-    const content = aiData.content || "";
+    console.log("Auto-blog: AI response keys:", Object.keys(aiData));
 
-    // Parse the JSON from AI response
-    let blogData;
-    try {
-      const jsonMatch = content.match(/\{[\s\S]*\}/);
-      blogData = jsonMatch ? JSON.parse(jsonMatch[0]) : JSON.parse(content);
-    } catch {
-      throw new Error("Failed to parse AI-generated blog content");
+    // The admin-ai-generate function returns parsed blog fields directly
+    // Check if fields are at top level (parsed) or nested in content string
+    let blogData: Record<string, unknown>;
+
+    if (aiData.title && aiData.content) {
+      // Fields already parsed by admin-ai-generate
+      blogData = aiData;
+    } else if (aiData.content && typeof aiData.content === 'string') {
+      // Content is a raw string, need to extract JSON
+      try {
+        blogData = extractJsonFromResponse(aiData.content) as Record<string, unknown>;
+      } catch (parseErr) {
+        console.error("Failed to parse AI content:", parseErr);
+        console.error("Raw content preview:", aiData.content.substring(0, 500));
+        throw new Error("Failed to parse AI-generated blog content");
+      }
+    } else {
+      console.error("Unexpected AI response structure:", JSON.stringify(aiData).substring(0, 500));
+      throw new Error("Unexpected AI response format");
     }
 
-    const slug = generateSlug(blogData.title || topic);
+    const slug = generateSlug((blogData.title as string) || topic);
 
     // Check slug doesn't already exist
     if (existingSlugs.has(slug)) {
@@ -131,21 +189,26 @@ serve(async (req) => {
     const { data: post, error: insertError } = await supabase
       .from('blog_posts')
       .insert({
-        title: blogData.title || topic,
+        title: (blogData.title as string) || topic,
         slug,
-        excerpt: blogData.excerpt || "",
-        content: blogData.content || "",
-        tags: blogData.tags || ["bhagavad gita", "spiritual wisdom"],
-        meta_title: blogData.meta_title || blogData.title?.slice(0, 60),
-        meta_description: blogData.meta_description || blogData.excerpt?.slice(0, 155),
-        meta_keywords: blogData.meta_keywords || [],
+        excerpt: (blogData.excerpt as string) || "",
+        content: (blogData.content as string) || "",
+        tags: (blogData.tags as string[]) || ["bhagavad gita", "spiritual wisdom"],
+        meta_title: ((blogData.meta_title as string) || (blogData.title as string))?.slice(0, 60),
+        meta_description: ((blogData.meta_description as string) || (blogData.excerpt as string))?.slice(0, 155),
+        meta_keywords: (blogData.meta_keywords as string[]) || [],
         published: true,
         author: "Bhagavad Gita Gyan",
       })
       .select('id')
       .single();
 
-    if (insertError) throw insertError;
+    if (insertError) {
+      console.error("Insert error:", insertError);
+      throw insertError;
+    }
+
+    console.log(`Auto-blog: Successfully published "${blogData.title}" with slug "${slug}"`);
 
     // Log activity
     await supabase.from('admin_activity_log').insert({
