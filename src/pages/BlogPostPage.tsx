@@ -1236,6 +1236,9 @@ export default function BlogPostPage() {
                 </CardContent>
               </Card>
 
+              {/* Sidebar Ad Unit */}
+              <AdSenseUnit adSlot="6612348294" />
+
               <ContentScoreCard wordCount={wordCount} readTime={readTime} />
               <NeedHelpCard />
               <RelatedArticlesCard currentSlug={slug || ''} />
