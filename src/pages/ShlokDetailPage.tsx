@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Layout } from '@/components/layout/Layout';
