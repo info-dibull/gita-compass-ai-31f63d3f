@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { SEOHead, generateBreadcrumbSchema, generateChapterSchema } from '@/components/SEOHead';
@@ -377,6 +378,9 @@ export default function ChapterDetailPage() {
                 )}
               </div>
             )}
+
+            {/* AdSense Ad Unit */}
+            <AdSenseUnit adSlot="6612348294" className="my-8" />
 
             {/* Chapter Progress Bar */}
             <div className="mt-12 rounded-2xl border border-border/50 bg-card p-6">
