@@ -595,6 +595,9 @@ export default function ShlokDetailPage() {
                 </AnimatedSection>
               )}
 
+              {/* AdSense Ad Unit */}
+              <AdSenseUnit adSlot="6612348294" className="my-6" />
+
               {/* Problem Tags */}
               <AnimatedSection id="problems">
                 <ProblemTags problems={shlok.problems || []} />

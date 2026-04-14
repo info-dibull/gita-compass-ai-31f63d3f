@@ -379,6 +379,9 @@ export default function ChapterDetailPage() {
               </div>
             )}
 
+            {/* AdSense Ad Unit */}
+            <AdSenseUnit adSlot="6612348294" className="my-8" />
+
             {/* Chapter Progress Bar */}
             <div className="mt-12 rounded-2xl border border-border/50 bg-card p-6">
               <div className="flex items-center justify-between mb-3">
