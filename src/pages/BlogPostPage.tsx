@@ -1124,6 +1124,9 @@ export default function BlogPostPage() {
               </ReactMarkdown>
             </div>
 
+            {/* Post-content Ad Unit */}
+            <AdSenseUnit adSlot="6612348294" className="my-8" />
+
             {/* Tags */}
             {(post.tags || []).length > 0 && (
               <div className="mt-10 pt-8 border-t border-border/60">
