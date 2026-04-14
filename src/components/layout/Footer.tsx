@@ -318,9 +318,15 @@ export const Footer = forwardRef<HTMLElement, object>(function Footer(_props, re
               </p>
               <div className="hidden sm:block w-px h-4 bg-border/50" />
               <div className="flex items-center gap-3 text-[11px] text-muted-foreground/50">
-                <Link to="/contact" className="hover:text-primary transition-colors">Privacy</Link>
+                <Link to="/about-us" className="hover:text-primary transition-colors">About Us</Link>
                 <span>•</span>
-                <Link to="/contact" className="hover:text-primary transition-colors">Terms</Link>
+                <Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy</Link>
+                <span>•</span>
+                <Link to="/terms-of-service" className="hover:text-primary transition-colors">Terms</Link>
+                <span>•</span>
+                <Link to="/gdpr-policy" className="hover:text-primary transition-colors">GDPR</Link>
+                <span>•</span>
+                <Link to="/faqs" className="hover:text-primary transition-colors">FAQs</Link>
                 <span>•</span>
                 <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
               </div>
