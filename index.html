@@ -40,17 +40,32 @@
   </script>
   <!-- End Google Analytics GA4 -->
 
-  <!-- Google AdSense - deferred for better CWV -->
+  <!-- Google AdSense - loads only after cookie consent -->
   <script>
-    window.addEventListener('load', function() {
-      setTimeout(function() {
+    (function() {
+      function loadAdSense() {
+        if (document.querySelector('script[src*="adsbygoogle"]')) return;
         var s = document.createElement('script');
         s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4885234064479167';
         s.async = true;
         s.crossOrigin = 'anonymous';
         document.head.appendChild(s);
-      }, 3500);
-    });
+      }
+      function checkConsent() {
+        var consent = localStorage.getItem('cookie-consent-accepted');
+        if (consent === 'true') {
+          setTimeout(loadAdSense, 3500);
+        }
+      }
+      // Check on load
+      window.addEventListener('load', checkConsent);
+      // Listen for consent changes from the banner
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'cookie-consent-accepted' && e.newValue === 'true') loadAdSense();
+      });
+      // Also listen for custom event from same tab
+      window.addEventListener('cookie-consent-granted', loadAdSense);
+    })();
   </script>
   <!-- End Google AdSense -->
   

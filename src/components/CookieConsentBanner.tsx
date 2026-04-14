@@ -20,6 +20,8 @@ export function CookieConsentBanner() {
   const accept = () => {
     localStorage.setItem(CONSENT_KEY, 'true');
     setVisible(false);
+    // Notify same-tab listeners to load AdSense
+    window.dispatchEvent(new Event('cookie-consent-granted'));
   };
 
   const decline = () => {
