@@ -137,6 +137,7 @@ const App = () => (
               <Suspense fallback={null}>
                 <FloatingChatButton />
               </Suspense>
+              <CookieConsentBanner />
             </MobileInstallGate>
           </BrowserRouter>
         </TooltipProvider>
