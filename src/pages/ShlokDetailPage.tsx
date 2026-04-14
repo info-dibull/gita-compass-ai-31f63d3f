@@ -839,6 +839,9 @@ export default function ShlokDetailPage() {
                   </CardContent>
                 </Card>
 
+                {/* Sidebar Ad Unit */}
+                <AdSenseUnit adSlot="6612348294" />
+
                 {/* Related Wisdom CTA */}
                 <Card className="border-0 shadow-lg bg-gradient-to-br from-primary to-amber-600 text-white overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
                   <CardContent className="p-5 relative">

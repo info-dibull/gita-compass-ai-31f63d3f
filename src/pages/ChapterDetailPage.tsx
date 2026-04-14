@@ -483,6 +483,9 @@ export default function ChapterDetailPage() {
                 </Link>
               </div>
 
+              {/* Sidebar Ad Unit */}
+              <AdSenseUnit adSlot="6612348294" />
+
               {/* Navigate Chapters */}
               <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
                 <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Navigate</h3>
