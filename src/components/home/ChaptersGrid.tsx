@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 const chapters = [
   { num: 1, name: 'Arjuna Vishada Yoga', verses: 47, theme: 'Distress' },
@@ -37,21 +38,27 @@ export function ChaptersGrid() {
 
         <div className="grid grid-cols-6 gap-2.5 sm:gap-3">
           {chapters.map((ch) => (
-            <Link
-              key={ch.num}
-              to={`/chapters/${ch.num}`}
-              className="group relative rounded-lg border border-border/50 bg-card/60 hover:bg-card hover:border-primary/30 transition-all duration-200 p-2.5 sm:p-3 text-center hover:shadow-md hover:shadow-primary/5"
-            >
-              <div className="text-lg sm:text-xl font-bold text-primary/80 group-hover:text-primary transition-colors">
-                {ch.num}
-              </div>
-              <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 leading-tight truncate">
-                {ch.theme}
-              </div>
-              <div className="text-[9px] sm:text-[10px] text-muted-foreground/60 mt-0.5">
-                {ch.verses} verses
-              </div>
-            </Link>
+            <Tooltip key={ch.num}>
+              <TooltipTrigger asChild>
+                <Link
+                  to={`/chapters/${ch.num}`}
+                  className="group relative rounded-lg border border-border/50 bg-card/60 hover:bg-card hover:border-primary/30 transition-all duration-200 p-2.5 sm:p-3 text-center hover:shadow-md hover:shadow-primary/5"
+                >
+                  <div className="text-lg sm:text-xl font-bold text-primary/80 group-hover:text-primary transition-colors">
+                    {ch.num}
+                  </div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 leading-tight truncate">
+                    {ch.theme}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] text-muted-foreground/60 mt-0.5">
+                    {ch.verses} verses
+                  </div>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent side="top" className="max-w-[200px] text-center">
+                <p className="font-medium text-xs">Ch {ch.num}: {ch.name}</p>
+              </TooltipContent>
+            </Tooltip>
           ))}
         </div>
 
