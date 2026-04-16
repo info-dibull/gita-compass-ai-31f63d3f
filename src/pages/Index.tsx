@@ -5,6 +5,7 @@ import { SEOHead, generateWebsiteSchema, generateOrganizationSchema, generateFAQ
 import { generateSiteNavigationSchema, generateBookSchema, generateKnowledgeGraph } from '@/lib/seoSchemas';
 
 // Lazy load below-the-fold components for faster initial paint
+const ChaptersGrid = lazy(() => import('@/components/home/ChaptersGrid'));
 const DailyWisdom = lazy(() => import('@/components/home/DailyWisdom').then(m => ({ default: m.DailyWisdom })));
 const FeaturedVersesCarousel = lazy(() => import('@/components/home/FeaturedVersesCarousel').then(m => ({ default: m.FeaturedVersesCarousel })));
 const FloatingActionButton = lazy(() => import('@/components/home/FloatingActionButton').then(m => ({ default: m.FloatingActionButton })));
@@ -67,6 +68,10 @@ const Index = () => {
       {/* Critical above-the-fold content - loaded eagerly */}
       <HeroSection />
       
+      {/* 18 Chapters Grid */}
+      <Suspense fallback={<SectionSkeleton />}>
+        <ChaptersGrid />
+      </Suspense>
       {/* Below-the-fold content - lazy loaded */}
       <Suspense fallback={<SectionSkeleton />}>
         <DailyWisdom />
