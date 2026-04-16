@@ -7,7 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "@/hooks/useAuth";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
-import { MobileInstallGate } from "./components/MobileInstallGate";
+import { MobileInstallBanner } from "./components/MobileInstallBanner";
 import { RedirectHandler } from "./components/seo/RedirectHandler";
 import { GlobalCanonical } from "./components/seo/GlobalCanonical";
 import { PageViewTracker } from "./components/PageViewTracker";
@@ -85,7 +85,7 @@ const App = () => (
             <AdvancedStructuredData />
             <PageViewTracker />
             <PerformanceOptimizer />
-            <MobileInstallGate>
+            <MobileInstallBanner />
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   {/* Public Routes */}
@@ -138,7 +138,6 @@ const App = () => (
                 <FloatingChatButton />
               </Suspense>
               <CookieConsentBanner />
-            </MobileInstallGate>
           </BrowserRouter>
         </TooltipProvider>
       </AuthProvider>
