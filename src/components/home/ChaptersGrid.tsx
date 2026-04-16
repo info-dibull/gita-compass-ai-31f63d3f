@@ -36,7 +36,7 @@ export function ChaptersGrid() {
           </p>
         </div>
 
-        <div className="grid grid-cols-6 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
           {chapters.map((ch) => (
             <Tooltip key={ch.num}>
               <TooltipTrigger asChild>

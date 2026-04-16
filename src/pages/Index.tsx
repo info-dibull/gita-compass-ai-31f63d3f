@@ -7,6 +7,7 @@ import { generateSiteNavigationSchema, generateBookSchema, generateKnowledgeGrap
 // Lazy load below-the-fold components for faster initial paint
 const ChaptersGrid = lazy(() => import('@/components/home/ChaptersGrid'));
 const DailyWisdom = lazy(() => import('@/components/home/DailyWisdom').then(m => ({ default: m.DailyWisdom })));
+const CompactCTA = lazy(() => import('@/components/home/CompactCTA'));
 const FeaturedVersesCarousel = lazy(() => import('@/components/home/FeaturedVersesCarousel').then(m => ({ default: m.FeaturedVersesCarousel })));
 const FloatingActionButton = lazy(() => import('@/components/home/FloatingActionButton').then(m => ({ default: m.FloatingActionButton })));
 const SEOInternalLinks = lazy(() => import('@/components/home/SEOInternalLinks').then(m => ({ default: m.SEOInternalLinks })));
@@ -78,6 +79,10 @@ const Index = () => {
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
         <FeaturedVersesCarousel />
+      </Suspense>
+      {/* Compact CTA */}
+      <Suspense fallback={null}>
+        <CompactCTA />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
         <SEOInternalLinks />
