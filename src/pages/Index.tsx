@@ -5,17 +5,9 @@ import { SEOHead, generateWebsiteSchema, generateOrganizationSchema, generateFAQ
 import { generateSiteNavigationSchema, generateBookSchema, generateKnowledgeGraph } from '@/lib/seoSchemas';
 
 // Lazy load below-the-fold components for faster initial paint
-const StatsSection = lazy(() => import('@/components/home/StatsSection').then(m => ({ default: m.StatsSection })));
-const MoodSelector = lazy(() => import('@/components/home/MoodSelector').then(m => ({ default: m.MoodSelector })));
-const HowItWorks = lazy(() => import('@/components/home/HowItWorks').then(m => ({ default: m.HowItWorks })));
-const FeaturesGrid = lazy(() => import('@/components/home/FeaturesGrid').then(m => ({ default: m.FeaturesGrid })));
-const ProblemCategories = lazy(() => import('@/components/home/ProblemCategories').then(m => ({ default: m.ProblemCategories })));
 const DailyWisdom = lazy(() => import('@/components/home/DailyWisdom').then(m => ({ default: m.DailyWisdom })));
-const CTASection = lazy(() => import('@/components/home/CTASection').then(m => ({ default: m.CTASection })));
-const Testimonials = lazy(() => import('@/components/home/Testimonials').then(m => ({ default: m.Testimonials })));
 const FeaturedVersesCarousel = lazy(() => import('@/components/home/FeaturedVersesCarousel').then(m => ({ default: m.FeaturedVersesCarousel })));
 const FloatingActionButton = lazy(() => import('@/components/home/FloatingActionButton').then(m => ({ default: m.FloatingActionButton })));
-const CommunityHighlights = lazy(() => import('@/components/home/CommunityHighlights').then(m => ({ default: m.CommunityHighlights })));
 const SEOInternalLinks = lazy(() => import('@/components/home/SEOInternalLinks').then(m => ({ default: m.SEOInternalLinks })));
 
 // Minimal skeleton for below-fold content
@@ -75,39 +67,15 @@ const Index = () => {
       {/* Critical above-the-fold content - loaded eagerly */}
       <HeroSection />
       
-      {/* Below-the-fold content - lazy loaded with content-visibility */}
+      {/* Below-the-fold content - lazy loaded */}
       <Suspense fallback={<SectionSkeleton />}>
-        <StatsSection />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <MoodSelector />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <HowItWorks />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <FeaturesGrid />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <ProblemCategories />
+        <DailyWisdom />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
         <FeaturedVersesCarousel />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <CommunityHighlights />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <Testimonials />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <DailyWisdom />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
         <SEOInternalLinks />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <CTASection />
       </Suspense>
       <Suspense fallback={null}>
         <FloatingActionButton />

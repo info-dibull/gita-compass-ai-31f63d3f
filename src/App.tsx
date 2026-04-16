@@ -38,7 +38,7 @@ const MoodFinderPage = lazy(() => import("./pages/MoodFinderPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const StudyGroupsPage = lazy(() => import("./pages/StudyGroupsPage"));
-const InstallPage = lazy(() => import("./pages/InstallPage"));
+
 const NotFound = lazy(() => import("./pages/NotFound"));
 const GitaWisdomPage = lazy(() => import("./pages/GitaWisdomPage"));
 const AudienceWisdomPage = lazy(() => import("./pages/AudienceWisdomPage"));
@@ -110,7 +110,7 @@ const App = () => (
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="/study-groups" element={<StudyGroupsPage />} />
-                  <Route path="/install" element={<InstallPage />} />
+                  
                   <Route path="/bhagavad-gita-on-:topic" element={<GitaWisdomPage />} />
                   <Route path="/bhagavad-gita-for-:audience" element={<AudienceWisdomPage />} />
                   <Route path="/krishna-quotes-on-:topic" element={<KrishnaQuotesPage />} />
