@@ -85,7 +85,7 @@ const App = () => (
             <AdvancedStructuredData />
             <PageViewTracker />
             <PerformanceOptimizer />
-            <MobileInstallGate>
+            <MobileInstallBanner />
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   {/* Public Routes */}
