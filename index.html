@@ -136,32 +136,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" /></noscript>
 
-  <!-- Speculation Rules API for instant navigation (Chrome 121+) -->
+  <!-- Speculation Rules API — conservative prefetch only (saves backend load + improves attributed CWV) -->
   <script type="speculationrules">
   {
-    "prerender": [
-      {
-        "where": {
-          "and": [
-            { "href_matches": "/*" },
-            { "not": { "href_matches": "/admin/*" } },
-            { "not": { "href_matches": "/auth" } },
-            { "not": { "href_matches": "/embed/*" } }
-          ]
-        },
-        "eagerness": "moderate"
-      }
-    ],
     "prefetch": [
       {
         "where": {
           "and": [
             { "href_matches": "/*" },
             { "not": { "href_matches": "/admin/*" } },
+            { "not": { "href_matches": "/auth" } },
+            { "not": { "href_matches": "/embed/*" } },
             { "not": { "selector_matches": ".no-prefetch" } }
           ]
         },
-        "eagerness": "moderate"
+        "eagerness": "conservative"
       }
     ]
   }
