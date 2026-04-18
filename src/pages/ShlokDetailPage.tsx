@@ -706,11 +706,9 @@ export default function ShlokDetailPage() {
                     <span className="text-sm font-bold text-primary">Verse {verseNum} / {shlok.chapter?.verse_count || 47}</span>
                   </div>
                   <div className="h-3 rounded-full bg-muted overflow-hidden">
-                    <motion.div 
-                      className="h-full bg-gradient-to-r from-primary via-amber-500 to-orange-500 rounded-full" 
-                      initial={{ width: 0 }}
-                      animate={{ width: `${Math.min((verseNum / (shlok.chapter?.verse_count || 47)) * 100, 100)}%` }}
-                      transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
+                    <div 
+                      className="h-full bg-gradient-to-r from-primary via-amber-500 to-orange-500 rounded-full transition-[width] duration-1000 ease-out" 
+                      style={{ width: `${Math.min((verseNum / (shlok.chapter?.verse_count || 47)) * 100, 100)}%` }}
                     />
                   </div>
                   <div className="flex items-center justify-between mt-2">
@@ -757,10 +755,7 @@ export default function ShlokDetailPage() {
                             <SectionIcon className={`h-3.5 w-3.5 flex-shrink-0 transition-colors ${isActive ? 'text-primary' : 'group-hover:text-primary'}`} />
                             <span className="truncate">{section.label}</span>
                             {isActive && (
-                              <motion.span 
-                                layoutId="toc-indicator" 
-                                className="ml-auto w-1.5 h-1.5 rounded-full bg-primary"
-                              />
+                              <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
                             )}
                           </button>
                         );
