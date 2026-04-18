@@ -1,32 +1,34 @@
 import { useQuery } from '@tanstack/react-query';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { useParams, Link } from 'react-router-dom';
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef, lazy, Suspense } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { getShlokByChapterAndVerse } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, BookOpen, Lightbulb, MessageSquare, Heart, Sparkles, Share2, Bookmark, Copy, Check, Eye, Clock, ArrowUp, Star, MessageCircle, ExternalLink, List, X, ChevronDown } from 'lucide-react';
 import { SEOHead, generateArticleSchema, generateBreadcrumbSchema } from '@/components/SEOHead';
 import { generateEnhancedVerseSchema, generateSpeakableSchema } from '@/lib/seoSchemas';
-import { RelatedContentLinks } from '@/components/seo/RelatedContentLinks';
 import { FloatingOm, RadialGlow } from '@/components/ui/decorative-elements';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Modular components
+// Above-the-fold modular components (eager)
 import { SanskritVerse } from '@/components/shlok/SanskritVerse';
 import { ProblemTags } from '@/components/shlok/ProblemTags';
 import { ModernStory } from '@/components/shlok/ModernStory';
-import { ShareWisdomCard } from '@/components/shlok/ShareWisdomCard';
 import { ShlokActions } from '@/components/shlok/ShlokActions';
-import { WisdomCardGenerator } from '@/components/shlok/WisdomCardGenerator';
-import { VerseChat } from '@/components/shlok/VerseChat';
-import { CommunityReflections } from '@/components/shlok/CommunityReflections';
 import { ReadingProgress } from '@/components/shlok/ReadingProgress';
-import { DiscussionThreads } from '@/components/shlok/DiscussionThreads';
 import { VerseNavigation } from '@/components/shlok/VerseNavigation';
 import { PageLanguageSelector, getScriptClass, isRTL } from '@/components/shlok/PageLanguageSelector';
 import { TranslatableContent } from '@/components/shlok/TranslatableContent';
+
+// Heavy below-the-fold components — lazy load to slim initial JS
+const ShareWisdomCard = lazy(() => import('@/components/shlok/ShareWisdomCard').then(m => ({ default: m.ShareWisdomCard })));
+const WisdomCardGenerator = lazy(() => import('@/components/shlok/WisdomCardGenerator').then(m => ({ default: m.WisdomCardGenerator })));
+const VerseChat = lazy(() => import('@/components/shlok/VerseChat').then(m => ({ default: m.VerseChat })));
+const CommunityReflections = lazy(() => import('@/components/shlok/CommunityReflections').then(m => ({ default: m.CommunityReflections })));
+const DiscussionThreads = lazy(() => import('@/components/shlok/DiscussionThreads').then(m => ({ default: m.DiscussionThreads })));
+const RelatedContentLinks = lazy(() => import('@/components/seo/RelatedContentLinks').then(m => ({ default: m.RelatedContentLinks })));
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Target, ArrowRight } from 'lucide-react';
