@@ -52,19 +52,13 @@ const tocSections = [
   { id: 'community', label: 'Community', icon: MessageSquare, emoji: '👥' },
 ];
 
-// Scroll-triggered animation wrapper
+// CSS-only scroll reveal wrapper — replaces framer-motion `whileInView` to
+// keep framer-motion out of the critical path on the verse page.
 function AnimatedSection({ children, id, className = '' }: { children: React.ReactNode; id?: string; className?: string }) {
   return (
-    <motion.div
-      id={id}
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
+    <div id={id} className={`reveal-on-scroll ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -308,7 +302,7 @@ export default function ShlokDetailPage() {
     return (
       <Layout>
         <div className="container mx-auto px-4 py-20 text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+          <div className="animate-fade-in">
             <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mx-auto mb-6">
               <BookOpen className="h-8 w-8 text-muted-foreground" />
             </div>
@@ -320,7 +314,7 @@ export default function ShlokDetailPage() {
                 Back to Chapter {chapterNum}
               </Button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </Layout>
     );
@@ -378,45 +372,37 @@ export default function ShlokDetailPage() {
         ogImage={`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-og-image?chapter=${chapterNum}&verse=${verseNum}`}
       />
 
-      {/* Floating Social Share Bar - Left side */}
+      {/* Floating Social Share Bar - Left side (CSS-only, no framer-motion) */}
       <div className={`fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-2 transition-all duration-500 ${showFloatingShare ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8 pointer-events-none'}`}>
         {[
           { action: handleCopyLink, icon: linkCopied ? Check : Copy, title: 'Copy link', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
           { action: () => handleShare('twitter'), icon: ExternalLink, title: 'Share on X', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
           { action: () => handleShare('whatsapp'), icon: Share2, title: 'Share on WhatsApp', hoverClass: 'hover:bg-green-600 hover:text-white hover:border-green-600' },
           { action: () => handleShare('native'), icon: Bookmark, title: 'Share', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
-        ].map((btn, i) => (
-          <motion.button
+        ].map((btn) => (
+          <button
             key={btn.title}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
             onClick={btn.action}
             className={`p-2.5 rounded-full bg-card border border-border shadow-lg transition-all duration-200 ${btn.hoverClass}`}
             title={btn.title}
           >
             <btn.icon className="h-4 w-4" />
-          </motion.button>
+          </button>
         ))}
       </div>
 
       {/* Mobile TOC */}
       <MobileTOC sections={tocSections} activeSection={activeSection} onSelect={scrollToSection} shlok={shlok} />
 
-      {/* Scroll to top */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-20 right-6 z-40 p-3 rounded-full bg-primary text-primary-foreground shadow-xl hover:scale-110 transition-transform"
-          >
-            <ArrowUp className="h-5 w-5" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {/* Scroll to top — CSS-only fade/slide */}
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-20 right-6 z-40 p-3 rounded-full bg-primary text-primary-foreground shadow-xl hover:scale-110 transition-transform animate-fade-in"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      )}
       
       <div className="relative overflow-hidden">
         {/* Sanskrit watermark */}
@@ -427,12 +413,8 @@ export default function ShlokDetailPage() {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 relative">
           
-          {/* Top bar: Back + Language */}
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 max-w-6xl mx-auto"
-          >
+          {/* Top bar: Back + Language (CSS fade-in) */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 max-w-6xl mx-auto animate-fade-in">
             <Link to={`/chapters/${chapterNum}`}>
               <Button variant="ghost" className="gap-2 group hover:bg-primary/10 border border-transparent hover:border-primary/20">
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -452,9 +434,7 @@ export default function ShlokDetailPage() {
               onTranslated={handleTranslated}
               onReset={handleReset}
             />
-          </motion.div>
-
-          {/* Breadcrumb */}
+          </div>
           <div className="max-w-6xl mx-auto mb-6">
             <Breadcrumb>
               <BreadcrumbList className="text-sm">
@@ -469,13 +449,8 @@ export default function ShlokDetailPage() {
             </Breadcrumb>
           </div>
 
-          {/* Hero Header — Enhanced */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-6xl mx-auto mb-10"
-          >
+          {/* Hero Header — CSS-only fade-in (no framer-motion on initial paint) */}
+          <div className="max-w-6xl mx-auto mb-10 animate-fade-in">
             <div className="text-center space-y-5">
               {/* Verse number hero badge */}
               <div className="flex justify-center mb-2">
@@ -514,29 +489,19 @@ export default function ShlokDetailPage() {
 
               {/* Quick insight pill */}
               {displayContent.meaning && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="max-w-2xl mx-auto"
-                >
+                <div className="max-w-2xl mx-auto animate-fade-in animation-delay-300">
                   <p className="text-base text-muted-foreground leading-relaxed italic border-l-2 border-primary/30 pl-4 text-left sm:text-center sm:border-l-0 sm:pl-0">
                     "{displayContent.meaning.split('.')[0]}."
                   </p>
-                </motion.div>
+                </div>
               )}
 
               {/* Scroll hint */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="pt-2"
-              >
+              <div className="pt-2 animate-fade-in animation-delay-500">
                 <ChevronDown className="h-5 w-5 mx-auto text-muted-foreground/40 animate-bounce" />
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== Two Column Layout ===== */}
           <div className="max-w-6xl mx-auto flex gap-8">
@@ -741,11 +706,9 @@ export default function ShlokDetailPage() {
                     <span className="text-sm font-bold text-primary">Verse {verseNum} / {shlok.chapter?.verse_count || 47}</span>
                   </div>
                   <div className="h-3 rounded-full bg-muted overflow-hidden">
-                    <motion.div 
-                      className="h-full bg-gradient-to-r from-primary via-amber-500 to-orange-500 rounded-full" 
-                      initial={{ width: 0 }}
-                      animate={{ width: `${Math.min((verseNum / (shlok.chapter?.verse_count || 47)) * 100, 100)}%` }}
-                      transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
+                    <div 
+                      className="h-full bg-gradient-to-r from-primary via-amber-500 to-orange-500 rounded-full transition-[width] duration-1000 ease-out" 
+                      style={{ width: `${Math.min((verseNum / (shlok.chapter?.verse_count || 47)) * 100, 100)}%` }}
                     />
                   </div>
                   <div className="flex items-center justify-between mt-2">
@@ -792,10 +755,7 @@ export default function ShlokDetailPage() {
                             <SectionIcon className={`h-3.5 w-3.5 flex-shrink-0 transition-colors ${isActive ? 'text-primary' : 'group-hover:text-primary'}`} />
                             <span className="truncate">{section.label}</span>
                             {isActive && (
-                              <motion.span 
-                                layoutId="toc-indicator" 
-                                className="ml-auto w-1.5 h-1.5 rounded-full bg-primary"
-                              />
+                              <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
                             )}
                           </button>
                         );

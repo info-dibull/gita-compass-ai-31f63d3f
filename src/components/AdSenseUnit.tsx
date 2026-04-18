@@ -11,25 +11,52 @@ interface AdSenseUnitProps {
 }
 
 export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = true, className = '' }: AdSenseUnitProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const adRef = useRef<HTMLModElement>(null);
   const [consented, setConsented] = useState(() => localStorage.getItem(CONSENT_KEY) === 'true');
+  const [inView, setInView] = useState(false);
   const pushed = useRef(false);
 
   // Listen for consent changes
   useEffect(() => {
     const handleConsent = () => setConsented(localStorage.getItem(CONSENT_KEY) === 'true');
     window.addEventListener('cookie-consent-granted', handleConsent);
-    window.addEventListener('storage', (e) => {
+    const onStorage = (e: StorageEvent) => {
       if (e.key === CONSENT_KEY) handleConsent();
-    });
+    };
+    window.addEventListener('storage', onStorage);
     return () => {
       window.removeEventListener('cookie-consent-granted', handleConsent);
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
-  // Push ad when consented and script loaded
+  // Intersection Observer — only mount the ad when the placeholder is near the viewport
   useEffect(() => {
-    if (!consented || pushed.current) return;
+    if (!containerRef.current || inView) return;
+
+    // Fallback for older browsers
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' } // start loading ~600px before entering viewport
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [inView]);
+
+  // Push ad when consented, in view, and script loaded
+  useEffect(() => {
+    if (!consented || !inView || pushed.current) return;
 
     const tryPush = () => {
       try {
@@ -42,7 +69,6 @@ export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = t
       }
     };
 
-    // Wait for adsbygoogle script
     const interval = setInterval(() => {
       if ((window as any).adsbygoogle) {
         tryPush();
@@ -55,21 +81,23 @@ export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = t
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [consented]);
+  }, [consented, inView]);
 
-  if (!consented) return null;
+  if (!consented) return <div ref={containerRef} className={className} aria-hidden="true" />;
 
   return (
-    <div className={`my-6 flex justify-center ${className}`}>
-      <ins
-        className="adsbygoogle"
-        ref={adRef}
-        style={{ display: 'block' }}
-        data-ad-client={AD_CLIENT}
-        data-ad-slot={adSlot}
-        data-ad-format={adFormat}
-        data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
-      />
+    <div ref={containerRef} className={`my-6 flex justify-center min-h-[100px] ${className}`}>
+      {inView && (
+        <ins
+          className="adsbygoogle"
+          ref={adRef}
+          style={{ display: 'block' }}
+          data-ad-client={AD_CLIENT}
+          data-ad-slot={adSlot}
+          data-ad-format={adFormat}
+          data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
+        />
+      )}
     </div>
   );
 }
