@@ -52,19 +52,13 @@ const tocSections = [
   { id: 'community', label: 'Community', icon: MessageSquare, emoji: '👥' },
 ];
 
-// Scroll-triggered animation wrapper
+// CSS-only scroll reveal wrapper — replaces framer-motion `whileInView` to
+// keep framer-motion out of the critical path on the verse page.
 function AnimatedSection({ children, id, className = '' }: { children: React.ReactNode; id?: string; className?: string }) {
   return (
-    <motion.div
-      id={id}
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
+    <div id={id} className={`reveal-on-scroll ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
