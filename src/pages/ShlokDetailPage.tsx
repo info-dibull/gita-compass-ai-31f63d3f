@@ -394,20 +394,15 @@ export default function ShlokDetailPage() {
       {/* Mobile TOC */}
       <MobileTOC sections={tocSections} activeSection={activeSection} onSelect={scrollToSection} shlok={shlok} />
 
-      {/* Scroll to top */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-20 right-6 z-40 p-3 rounded-full bg-primary text-primary-foreground shadow-xl hover:scale-110 transition-transform"
-          >
-            <ArrowUp className="h-5 w-5" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {/* Scroll to top — CSS-only fade/slide */}
+      {showScrollTop && (
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-20 right-6 z-40 p-3 rounded-full bg-primary text-primary-foreground shadow-xl hover:scale-110 transition-transform animate-fade-in"
+        >
+          <ArrowUp className="h-5 w-5" />
+        </button>
+      )}
       
       <div className="relative overflow-hidden">
         {/* Sanskrit watermark */}
@@ -418,12 +413,8 @@ export default function ShlokDetailPage() {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 relative">
           
-          {/* Top bar: Back + Language */}
-          <motion.div 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 max-w-6xl mx-auto"
-          >
+          {/* Top bar: Back + Language (CSS fade-in) */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 max-w-6xl mx-auto animate-fade-in">
             <Link to={`/chapters/${chapterNum}`}>
               <Button variant="ghost" className="gap-2 group hover:bg-primary/10 border border-transparent hover:border-primary/20">
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
