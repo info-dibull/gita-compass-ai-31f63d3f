@@ -372,25 +372,22 @@ export default function ShlokDetailPage() {
         ogImage={`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-og-image?chapter=${chapterNum}&verse=${verseNum}`}
       />
 
-      {/* Floating Social Share Bar - Left side */}
+      {/* Floating Social Share Bar - Left side (CSS-only, no framer-motion) */}
       <div className={`fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-2 transition-all duration-500 ${showFloatingShare ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8 pointer-events-none'}`}>
         {[
           { action: handleCopyLink, icon: linkCopied ? Check : Copy, title: 'Copy link', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
           { action: () => handleShare('twitter'), icon: ExternalLink, title: 'Share on X', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
           { action: () => handleShare('whatsapp'), icon: Share2, title: 'Share on WhatsApp', hoverClass: 'hover:bg-green-600 hover:text-white hover:border-green-600' },
           { action: () => handleShare('native'), icon: Bookmark, title: 'Share', hoverClass: 'hover:bg-primary hover:text-primary-foreground hover:border-primary' },
-        ].map((btn, i) => (
-          <motion.button
+        ].map((btn) => (
+          <button
             key={btn.title}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.05 }}
             onClick={btn.action}
             className={`p-2.5 rounded-full bg-card border border-border shadow-lg transition-all duration-200 ${btn.hoverClass}`}
             title={btn.title}
           >
             <btn.icon className="h-4 w-4" />
-          </motion.button>
+          </button>
         ))}
       </div>
 
