@@ -302,7 +302,7 @@ export default function ShlokDetailPage() {
     return (
       <Layout>
         <div className="container mx-auto px-4 py-20 text-center">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+          <div className="animate-fade-in">
             <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mx-auto mb-6">
               <BookOpen className="h-8 w-8 text-muted-foreground" />
             </div>
@@ -314,7 +314,7 @@ export default function ShlokDetailPage() {
                 Back to Chapter {chapterNum}
               </Button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </Layout>
     );
