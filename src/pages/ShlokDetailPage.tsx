@@ -701,23 +701,31 @@ export default function ShlokDetailPage() {
 
               {/* Share Wisdom */}
               <AnimatedSection>
-                <ShareWisdomCard shlok={shlok} />
+                <Suspense fallback={<div className="h-40 rounded-2xl bg-muted/30 animate-pulse" />}>
+                  <ShareWisdomCard shlok={shlok} />
+                </Suspense>
               </AnimatedSection>
 
               {/* Wisdom Card Generator */}
               <AnimatedSection id="wisdom-card">
-                <WisdomCardGenerator shlok={shlok} />
+                <Suspense fallback={<div className="h-64 rounded-2xl bg-muted/30 animate-pulse" />}>
+                  <WisdomCardGenerator shlok={shlok} />
+                </Suspense>
               </AnimatedSection>
 
               {/* Verse Chat */}
               <AnimatedSection id="verse-chat">
-                <VerseChat shlok={shlok} />
+                <Suspense fallback={<div className="h-80 rounded-2xl bg-muted/30 animate-pulse" />}>
+                  <VerseChat shlok={shlok} />
+                </Suspense>
               </AnimatedSection>
 
               {/* Community */}
               <AnimatedSection id="community">
-                <CommunityReflections shlokId={shlok.id} />
-                <DiscussionThreads shlokId={shlok.id} />
+                <Suspense fallback={<div className="h-48 rounded-2xl bg-muted/30 animate-pulse" />}>
+                  <CommunityReflections shlokId={shlok.id} />
+                  <DiscussionThreads shlokId={shlok.id} />
+                </Suspense>
               </AnimatedSection>
 
               {/* Actions */}
@@ -872,11 +880,13 @@ export default function ShlokDetailPage() {
 
       {/* Internal Linking Engine */}
       <div className="container mx-auto px-4 max-w-4xl">
-        <RelatedContentLinks
-          currentChapter={chapterNum}
-          currentVerse={verseNum}
-          problemIds={problemIds}
-        />
+        <Suspense fallback={null}>
+          <RelatedContentLinks
+            currentChapter={chapterNum}
+            currentVerse={verseNum}
+            problemIds={problemIds}
+          />
+        </Suspense>
       </div>
 
       <VerseNavigation chapterNumber={chapterNum} verseNumber={verseNum} />
