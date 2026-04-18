@@ -1,8 +1,10 @@
-import { ReactNode } from 'react';
+import { ReactNode, lazy, Suspense } from 'react';
 import { Header } from './Header';
-import { Footer } from './Footer';
 import { DynamicBreadcrumbs } from './DynamicBreadcrumbs';
 import { cn } from '@/lib/utils';
+
+// Footer is below-the-fold on most pages — lazy load to reduce initial JS
+const Footer = lazy(() => import('./Footer').then(m => ({ default: m.Footer })));
 
 interface LayoutProps {
   children: ReactNode;
@@ -20,7 +22,11 @@ export function Layout({ children, hideFooter, hideHeader, hideBreadcrumbs, main
       <main className={cn("flex-1", mainClassName)}>
         {children}
       </main>
-      {!hideFooter && <Footer />}
+      {!hideFooter && (
+        <Suspense fallback={<div className="h-32" aria-hidden="true" />}>
+          <Footer />
+        </Suspense>
+      )}
     </div>
   );
 }
