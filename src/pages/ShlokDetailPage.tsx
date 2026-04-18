@@ -434,9 +434,7 @@ export default function ShlokDetailPage() {
               onTranslated={handleTranslated}
               onReset={handleReset}
             />
-          </motion.div>
-
-          {/* Breadcrumb */}
+          </div>
           <div className="max-w-6xl mx-auto mb-6">
             <Breadcrumb>
               <BreadcrumbList className="text-sm">
@@ -451,13 +449,8 @@ export default function ShlokDetailPage() {
             </Breadcrumb>
           </div>
 
-          {/* Hero Header — Enhanced */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-6xl mx-auto mb-10"
-          >
+          {/* Hero Header — CSS-only fade-in (no framer-motion on initial paint) */}
+          <div className="max-w-6xl mx-auto mb-10 animate-fade-in">
             <div className="text-center space-y-5">
               {/* Verse number hero badge */}
               <div className="flex justify-center mb-2">
@@ -496,29 +489,19 @@ export default function ShlokDetailPage() {
 
               {/* Quick insight pill */}
               {displayContent.meaning && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="max-w-2xl mx-auto"
-                >
+                <div className="max-w-2xl mx-auto animate-fade-in animation-delay-300">
                   <p className="text-base text-muted-foreground leading-relaxed italic border-l-2 border-primary/30 pl-4 text-left sm:text-center sm:border-l-0 sm:pl-0">
                     "{displayContent.meaning.split('.')[0]}."
                   </p>
-                </motion.div>
+                </div>
               )}
 
               {/* Scroll hint */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="pt-2"
-              >
+              <div className="pt-2 animate-fade-in animation-delay-500">
                 <ChevronDown className="h-5 w-5 mx-auto text-muted-foreground/40 animate-bounce" />
-              </motion.div>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== Two Column Layout ===== */}
           <div className="max-w-6xl mx-auto flex gap-8">
