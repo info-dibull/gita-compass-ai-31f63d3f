@@ -21,6 +21,7 @@ import { BlogCoverGraphic } from '@/components/blog/BlogCoverGraphic';
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AuthorByline } from '@/components/AuthorByline';
 
 // ─── Utilities ───────────────────────────────────────────
 
@@ -929,6 +930,11 @@ export default function BlogPostPage() {
             <h1 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold leading-[1.15] tracking-tight mb-5 max-w-3xl">
               {post.title}
             </h1>
+
+            {/* E-E-A-T author byline */}
+            <div className="mb-5">
+              <AuthorByline author={post.author} updatedAt={post.updated_at} />
+            </div>
 
             {/* Excerpt */}
             {post.excerpt && (
