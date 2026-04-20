@@ -36,6 +36,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { trackVerseRead } from '@/hooks/useReadingActivity';
 const NextVerseRecommendation = lazy(() => import('@/components/shlok/NextVerseRecommendation').then(m => ({ default: m.NextVerseRecommendation })));
 import { DeferUntilVisible } from '@/components/DeferUntilVisible';
+import { AuthorByline } from '@/components/AuthorByline';
+import ReactMarkdown from 'react-markdown';
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
@@ -496,6 +498,14 @@ export default function ShlokDetailPage() {
                   </p>
                 </div>
               )}
+
+              {/* Author byline for E-E-A-T */}
+              <div className="flex justify-center pt-1">
+                <AuthorByline
+                  author={(shlok as any).commentary_author || 'Bhagavad Gita Gyan Editorial Team'}
+                  updatedAt={(shlok as any).commentary_updated_at || shlok.updated_at}
+                />
+              </div>
 
               {/* Scroll hint */}
               <div className="pt-2 animate-fade-in animation-delay-500">
