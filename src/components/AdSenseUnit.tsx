@@ -89,6 +89,8 @@ export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = t
     };
   }, [consented, inView]);
 
+  // Disabled while awaiting AdSense approval — render nothing.
+  if (!ADSENSE_ENABLED) return null;
   if (!consented) return <div ref={containerRef} className={className} aria-hidden="true" />;
 
   return (
