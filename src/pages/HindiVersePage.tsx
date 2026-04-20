@@ -90,6 +90,8 @@ export default function HindiVersePage() {
     <Layout>
       <Helmet>
         <html lang="hi" />
+        {/* Temporarily noindex Hindi routes while awaiting AdSense approval (mixed-language signal) */}
+        <meta name="robots" content="noindex, follow" />
       </Helmet>
       <SEOHead
         title={title}

@@ -12,14 +12,11 @@ interface AdSenseUnitProps {
 
 // TEMPORARILY DISABLED: AdSense ads are disabled site-wide while awaiting AdSense
 // approval. Google flagged the site for "Low value content" and showing ads before
-// approval is a red flag. Re-enable by removing the early `return null` below once
+// approval is a red flag. Re-enable by flipping ADSENSE_ENABLED to true once
 // approval is granted.
 const ADSENSE_ENABLED = false;
 
 export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = true, className = '' }: AdSenseUnitProps) {
-  // Early no-op while ads are disabled — keeps all call sites intact.
-  if (!ADSENSE_ENABLED) return null;
-
   const containerRef = useRef<HTMLDivElement>(null);
   const adRef = useRef<HTMLModElement>(null);
   const [consented, setConsented] = useState(() => localStorage.getItem(CONSENT_KEY) === 'true');
