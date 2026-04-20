@@ -679,19 +679,23 @@ export default function ShlokDetailPage() {
                 </Suspense>
               </AnimatedSection>
 
-              {/* Verse Chat */}
+              {/* Verse Chat — IO-deferred (heavy: Gemini chat UI) */}
               <AnimatedSection id="verse-chat">
-                <Suspense fallback={<div className="h-80 rounded-2xl bg-muted/30 animate-pulse" />}>
-                  <VerseChat shlok={shlok} />
-                </Suspense>
+                <DeferUntilVisible minHeight="320px" rootMargin="400px 0px">
+                  <Suspense fallback={<div className="h-80 rounded-2xl bg-muted/30 animate-pulse" />}>
+                    <VerseChat shlok={shlok} />
+                  </Suspense>
+                </DeferUntilVisible>
               </AnimatedSection>
 
-              {/* Community */}
+              {/* Community — IO-deferred (heavy: reflections + threads with realtime) */}
               <AnimatedSection id="community">
-                <Suspense fallback={<div className="h-48 rounded-2xl bg-muted/30 animate-pulse" />}>
-                  <CommunityReflections shlokId={shlok.id} />
-                  <DiscussionThreads shlokId={shlok.id} />
-                </Suspense>
+                <DeferUntilVisible minHeight="200px" rootMargin="400px 0px">
+                  <Suspense fallback={<div className="h-48 rounded-2xl bg-muted/30 animate-pulse" />}>
+                    <CommunityReflections shlokId={shlok.id} />
+                    <DiscussionThreads shlokId={shlok.id} />
+                  </Suspense>
+                </DeferUntilVisible>
               </AnimatedSection>
 
               {/* Actions */}

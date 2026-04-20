@@ -3,6 +3,7 @@ import { Layout } from '@/components/layout/Layout';
 import { HeroSection } from '@/components/home/HeroSection';
 import { SEOHead, generateWebsiteSchema, generateOrganizationSchema, generateFAQSchema, generateHowToSchema } from '@/components/SEOHead';
 import { generateSiteNavigationSchema, generateBookSchema, generateKnowledgeGraph } from '@/lib/seoSchemas';
+import { DeferUntilVisible } from '@/components/DeferUntilVisible';
 
 // Lazy load below-the-fold components for faster initial paint
 const ChaptersGrid = lazy(() => import('@/components/home/ChaptersGrid'));
@@ -73,20 +74,26 @@ const Index = () => {
       <Suspense fallback={<SectionSkeleton />}>
         <ChaptersGrid />
       </Suspense>
-      {/* Below-the-fold content - lazy loaded */}
-      <Suspense fallback={<SectionSkeleton />}>
-        <DailyWisdom />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <FeaturedVersesCarousel />
-      </Suspense>
+      {/* Below-the-fold content - IO-deferred (mounts only when near viewport) */}
+      <DeferUntilVisible minHeight="400px" rootMargin="500px 0px">
+        <Suspense fallback={<SectionSkeleton />}>
+          <DailyWisdom />
+        </Suspense>
+      </DeferUntilVisible>
+      <DeferUntilVisible minHeight="400px" rootMargin="500px 0px">
+        <Suspense fallback={<SectionSkeleton />}>
+          <FeaturedVersesCarousel />
+        </Suspense>
+      </DeferUntilVisible>
       {/* Compact CTA */}
       <Suspense fallback={null}>
         <CompactCTA />
       </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
-        <SEOInternalLinks />
-      </Suspense>
+      <DeferUntilVisible minHeight="300px" rootMargin="500px 0px">
+        <Suspense fallback={<SectionSkeleton />}>
+          <SEOInternalLinks />
+        </Suspense>
+      </DeferUntilVisible>
       <Suspense fallback={null}>
         <FloatingActionButton />
       </Suspense>
