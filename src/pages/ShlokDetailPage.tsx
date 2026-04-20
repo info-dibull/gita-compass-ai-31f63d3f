@@ -34,7 +34,8 @@ import { Badge } from '@/components/ui/badge';
 import { Target, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { trackVerseRead } from '@/hooks/useReadingActivity';
-import { NextVerseRecommendation } from '@/components/shlok/NextVerseRecommendation';
+const NextVerseRecommendation = lazy(() => import('@/components/shlok/NextVerseRecommendation').then(m => ({ default: m.NextVerseRecommendation })));
+import { DeferUntilVisible } from '@/components/DeferUntilVisible';
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
@@ -831,22 +832,28 @@ export default function ShlokDetailPage() {
         </div>
       </div>
 
-      {/* AI Next Verse Recommendation */}
+      {/* AI Next Verse Recommendation — IO-deferred (no fetch until near viewport) */}
       {user && (
         <div className="container mx-auto px-4 max-w-4xl mb-6">
-          <NextVerseRecommendation userId={user.id} />
+          <DeferUntilVisible minHeight="120px" rootMargin="300px 0px">
+            <Suspense fallback={null}>
+              <NextVerseRecommendation userId={user.id} />
+            </Suspense>
+          </DeferUntilVisible>
         </div>
       )}
 
-      {/* Internal Linking Engine */}
+      {/* Internal Linking Engine — IO-deferred to avoid fetching related-verses on initial paint */}
       <div className="container mx-auto px-4 max-w-4xl">
-        <Suspense fallback={null}>
-          <RelatedContentLinks
-            currentChapter={chapterNum}
-            currentVerse={verseNum}
-            problemIds={problemIds}
-          />
-        </Suspense>
+        <DeferUntilVisible minHeight="200px" rootMargin="300px 0px">
+          <Suspense fallback={null}>
+            <RelatedContentLinks
+              currentChapter={chapterNum}
+              currentVerse={verseNum}
+              problemIds={problemIds}
+            />
+          </Suspense>
+        </DeferUntilVisible>
       </div>
 
       <VerseNavigation chapterNumber={chapterNum} verseNumber={verseNum} />
