@@ -40,7 +40,10 @@
   </script>
   <!-- End Google Analytics GA4 -->
 
-  <!-- Google AdSense - loads only after cookie consent -->
+  <!-- Google AdSense — TEMPORARILY DISABLED while awaiting approval.
+       Site was flagged for "Low value content"; loading the AdSense script
+       before approval is a red flag. Uncomment the block below to re-enable. -->
+  <!--
   <script>
     (function() {
       function loadAdSense() {
@@ -53,20 +56,16 @@
       }
       function checkConsent() {
         var consent = localStorage.getItem('cookie-consent-accepted');
-        if (consent === 'true') {
-          setTimeout(loadAdSense, 3500);
-        }
+        if (consent === 'true') { setTimeout(loadAdSense, 3500); }
       }
-      // Check on load
       window.addEventListener('load', checkConsent);
-      // Listen for consent changes from the banner
       window.addEventListener('storage', function(e) {
         if (e.key === 'cookie-consent-accepted' && e.newValue === 'true') loadAdSense();
       });
-      // Also listen for custom event from same tab
       window.addEventListener('cookie-consent-granted', loadAdSense);
     })();
   </script>
+  -->
   <!-- End Google AdSense -->
   
   <meta charset="UTF-8" />
