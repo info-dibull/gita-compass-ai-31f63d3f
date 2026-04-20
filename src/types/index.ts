@@ -37,6 +37,9 @@ export interface Shlok {
   modern_story?: string;
   problem_context?: string;
   solution_gita?: string;
+  detailed_commentary?: string;
+  commentary_author?: string;
+  commentary_updated_at?: string;
   created_at?: string;
   updated_at?: string;
   chapter?: Chapter;

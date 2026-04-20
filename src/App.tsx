@@ -50,6 +50,7 @@ const HindiVersePage = lazy(() => import("./pages/HindiVersePage"));
 const WebStoryPage = lazy(() => import("./pages/WebStoryPage"));
 const EmbedVersePage = lazy(() => import("./pages/EmbedVersePage"));
 const StaticPage = lazy(() => import("./pages/StaticPage"));
+const AboutAuthorPage = lazy(() => import("./pages/AboutAuthorPage"));
 const AdminRoutes = lazy(() => import("@/components/admin/AdminRoutes"));
 
 // Lazy load non-critical floating UI
@@ -120,7 +121,9 @@ const App = () => (
                   <Route path="/hi/chapters/:chapterNumber/verse/:verseNumber" element={<HindiVersePage />} />
                   <Route path="/stories/:storySlug" element={<WebStoryPage />} />
                   <Route path="/embed/verse" element={<EmbedVersePage />} />
+                  <Route path="/about-author" element={<AboutAuthorPage />} />
                   <Route path="/about-us" element={<StaticPage />} />
+                  <Route path="/disclaimer" element={<StaticPage />} />
                   <Route path="/how-it-works" element={<StaticPage />} />
                   <Route path="/faqs" element={<StaticPage />} />
                   <Route path="/privacy-policy" element={<StaticPage />} />
