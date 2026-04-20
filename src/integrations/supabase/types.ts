@@ -939,7 +939,10 @@ export type Database = {
       shloks: {
         Row: {
           chapter_id: string
+          commentary_author: string | null
+          commentary_updated_at: string | null
           created_at: string | null
+          detailed_commentary: string | null
           english_meaning: string
           hindi_meaning: string | null
           id: string
@@ -963,7 +966,10 @@ export type Database = {
         }
         Insert: {
           chapter_id: string
+          commentary_author?: string | null
+          commentary_updated_at?: string | null
           created_at?: string | null
+          detailed_commentary?: string | null
           english_meaning: string
           hindi_meaning?: string | null
           id?: string
@@ -987,7 +993,10 @@ export type Database = {
         }
         Update: {
           chapter_id?: string
+          commentary_author?: string | null
+          commentary_updated_at?: string | null
           created_at?: string | null
+          detailed_commentary?: string | null
           english_meaning?: string
           hindi_meaning?: string | null
           id?: string
