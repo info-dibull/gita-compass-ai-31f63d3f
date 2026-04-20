@@ -10,6 +10,12 @@ interface AdSenseUnitProps {
   className?: string;
 }
 
+// TEMPORARILY DISABLED: AdSense ads are disabled site-wide while awaiting AdSense
+// approval. Google flagged the site for "Low value content" and showing ads before
+// approval is a red flag. Re-enable by flipping ADSENSE_ENABLED to true once
+// approval is granted.
+const ADSENSE_ENABLED = false;
+
 export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = true, className = '' }: AdSenseUnitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const adRef = useRef<HTMLModElement>(null);
@@ -83,6 +89,8 @@ export function AdSenseUnit({ adSlot, adFormat = 'auto', fullWidthResponsive = t
     };
   }, [consented, inView]);
 
+  // Disabled while awaiting AdSense approval — render nothing.
+  if (!ADSENSE_ENABLED) return null;
   if (!consented) return <div ref={containerRef} className={className} aria-hidden="true" />;
 
   return (

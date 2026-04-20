@@ -26,7 +26,11 @@ export default function HindiHomePage() {
 
   return (
     <Layout>
-      <Helmet><html lang="hi" /></Helmet>
+      <Helmet>
+        <html lang="hi" />
+        {/* Temporarily noindex Hindi routes while awaiting AdSense approval (mixed-language signal) */}
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       <SEOHead
         title="भगवद्गीता ज्ञान - श्रीकृष्ण के उपदेश हिंदी में"
         description="भगवद्गीता के सभी 18 अध्याय और 700 श्लोक हिंदी अर्थ के साथ। श्रीकृष्ण के दिव्य उपदेश, जीवन में प्रयोग और AI गाइडेंस।"

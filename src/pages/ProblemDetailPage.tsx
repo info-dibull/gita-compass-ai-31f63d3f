@@ -50,7 +50,7 @@ function VerseCard({ shlok, index }: { shlok: any; index: number }) {
 
             {/* Sanskrit preview */}
             {shlok.sanskrit_text && (
-              <p className="text-xs text-muted-foreground/70 line-clamp-1 mb-2 font-serif italic">
+              <p className="text-xs text-muted-foreground/70 line-clamp-1 mb-2 font-serif italic" lang="sa">
                 {shlok.sanskrit_text}
               </p>
             )}
