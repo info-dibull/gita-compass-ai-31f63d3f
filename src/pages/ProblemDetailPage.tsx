@@ -7,26 +7,23 @@ import { getProblem, getShloksByProblem } from '@/lib/api';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DeferUntilVisible } from '@/components/DeferUntilVisible';
 import {
   ChevronLeft, ChevronRight, Sparkles, BookOpen, MessageCircle,
-  Lightbulb, ArrowRight, Filter, ChevronUp, Share2, Target, Zap
+  Lightbulb, ArrowRight, ChevronUp, Share2, Target,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const CANONICAL = 'https://www.bhagavadgitagyan.com';
 
 /* ═══════════════════════════════════════ */
-/*              VERSE CARD                */
+/*              VERSE CARD (CSS-only)     */
 /* ═══════════════════════════════════════ */
 function VerseCard({ shlok, index }: { shlok: any; index: number }) {
-  const [expanded, setExpanded] = useState(false);
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.4 }}
+    <div
+      className="animate-fade-in"
+      style={{ animationDelay: `${Math.min(index, 8) * 50}ms`, animationFillMode: 'both' }}
     >
       <Link to={`/chapters/${shlok.chapter?.chapter_number}/verse/${shlok.verse_number}`}>
         <div className="group relative rounded-2xl overflow-hidden border border-border/50 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:-translate-y-1">
@@ -87,7 +84,7 @@ function VerseCard({ shlok, index }: { shlok: any; index: number }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
@@ -120,12 +117,10 @@ function RelatedProblems({ currentProblemId }: { currentProblemId: string }) {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {related.map((p: any, i: number) => (
-            <motion.div
+            <div
               key={p.slug}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
+              className="animate-fade-in"
+              style={{ animationDelay: `${i * 70}ms`, animationFillMode: 'both' }}
             >
               <Link to={`/problems/${p.slug}`}>
                 <div className="group rounded-xl border border-border/50 bg-card p-4 hover:border-primary/30 hover:shadow-md transition-all h-full">
@@ -136,7 +131,7 @@ function RelatedProblems({ currentProblemId }: { currentProblemId: string }) {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -252,56 +247,46 @@ export default function ProblemDetailPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 lg:py-20 relative">
           <div className="max-w-4xl mx-auto">
             {/* Back */}
-            <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
+            <div className="animate-fade-in">
               <Link to="/problems">
                 <Button variant="ghost" size="sm" className="gap-1.5 mb-5 md:mb-6 hover:bg-primary/10 text-muted-foreground -ml-2">
                   <ChevronLeft className="h-4 w-4" />
                   All Problems
                 </Button>
               </Link>
-            </motion.div>
+            </div>
 
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 md:gap-10">
               {/* Left: Title area */}
               <div className="flex-1">
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                >
+                <div className="animate-fade-in" style={{ animationDelay: '50ms', animationFillMode: 'both' }}>
                   <Badge className="bg-primary/10 text-primary border-primary/20 mb-4 text-xs px-3 py-1">
                     <Sparkles className="h-3 w-3 mr-1.5" />
                     Gita Wisdom
                   </Badge>
-                </motion.div>
+                </div>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] mb-4 tracking-tight"
+                <h1
+                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] mb-4 tracking-tight animate-fade-in"
+                  style={{ animationDelay: '100ms', animationFillMode: 'both' }}
                 >
                   <span className="bg-gradient-to-r from-primary via-amber-500 to-orange-500 bg-clip-text text-transparent">
                     {problem.name}
                   </span>
-                </motion.h1>
+                </h1>
 
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
+                <p
+                  className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed animate-fade-in"
+                  style={{ animationDelay: '200ms', animationFillMode: 'both' }}
                 >
                   {problem.description_english}
-                </motion.p>
+                </p>
               </div>
 
               {/* Right: Stats pill */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex items-center gap-5 md:gap-6"
+              <div
+                className="flex items-center gap-5 md:gap-6 animate-fade-in"
+                style={{ animationDelay: '300ms', animationFillMode: 'both' }}
               >
                 <div className="text-center">
                   <div className="w-12 h-12 md:w-14 md:h-14 mx-auto rounded-xl bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center mb-1.5 shadow-lg">
@@ -319,15 +304,13 @@ export default function ProblemDetailPage() {
                     Ask Krishna
                   </Button>
                 </Link>
-              </motion.div>
+              </div>
             </div>
 
             {/* Mobile CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="mt-6 flex gap-3 md:hidden"
+            <div
+              className="mt-6 flex gap-3 md:hidden animate-fade-in"
+              style={{ animationDelay: '350ms', animationFillMode: 'both' }}
             >
               <Link to={`/chat?q=${encodeURIComponent(`Help me with ${problem.name}`)}`} className="flex-1">
                 <Button className="w-full gap-2 bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-500/90 shadow-md text-sm h-11">
@@ -343,7 +326,7 @@ export default function ProblemDetailPage() {
               >
                 <Share2 className="h-4 w-4" />
               </Button>
-            </motion.div>
+            </div>
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background to-transparent" />
@@ -352,13 +335,7 @@ export default function ProblemDetailPage() {
       {/* ========== GITA'S APPROACH ========== */}
       <section className="py-8 md:py-12 bg-gradient-to-b from-muted/20 to-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.04] to-accent/[0.04] p-5 md:p-7"
-          >
+          <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.04] to-accent/[0.04] p-5 md:p-7 reveal-on-scroll">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center shadow-md">
                 <Sparkles className="h-4 w-4 text-white" />
@@ -371,7 +348,7 @@ export default function ProblemDetailPage() {
               we can transform this challenge into a path of growth. The verses below offer 
               timeless wisdom to help you navigate this aspect of life.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -407,11 +384,7 @@ export default function ProblemDetailPage() {
               ))}
             </div>
           ) : (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="rounded-2xl border border-border/50 bg-card p-8 md:p-12 text-center"
-            >
+            <div className="rounded-2xl border border-border/50 bg-card p-8 md:p-12 text-center animate-fade-in">
               <div className="text-4xl mb-4">📖</div>
               <h3 className="text-lg font-bold mb-2">More Wisdom Coming Soon</h3>
               <p className="text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
@@ -423,51 +396,46 @@ export default function ProblemDetailPage() {
                   Talk to Krishna
                 </Button>
               </Link>
-            </motion.div>
+            </div>
           )}
         </div>
       </section>
 
-      {/* ========== FAQ (SEO) ========== */}
+      {/* ========== FAQ (SEO) — Deferred ========== */}
       {faqs.length > 0 && (
-        <section className="py-8 md:py-12 bg-muted/20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-1 h-6 rounded-full bg-gradient-to-b from-amber-500 to-orange-500" />
-              <h2 className="text-lg md:text-xl font-bold">Frequently Asked Questions</h2>
+        <DeferUntilVisible minHeight="280px" rootMargin="500px 0px">
+          <section className="py-8 md:py-12 bg-muted/20">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-1 h-6 rounded-full bg-gradient-to-b from-amber-500 to-orange-500" />
+                <h2 className="text-lg md:text-xl font-bold">Frequently Asked Questions</h2>
+              </div>
+              <div className="space-y-3">
+                {faqs.map((faq, i) => (
+                  <div
+                    key={i}
+                    className="rounded-xl border border-border/50 bg-card p-4 md:p-5 animate-fade-in"
+                    style={{ animationDelay: `${i * 80}ms`, animationFillMode: 'both' }}
+                  >
+                    <h3 className="font-bold text-sm md:text-base mb-1.5">{faq.question}</h3>
+                    <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="rounded-xl border border-border/50 bg-card p-4 md:p-5"
-                >
-                  <h3 className="font-bold text-sm md:text-base mb-1.5">{faq.question}</h3>
-                  <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </DeferUntilVisible>
       )}
 
-      {/* ========== RELATED TOPICS ========== */}
-      <RelatedProblems currentProblemId={problem.id} />
+      {/* ========== RELATED TOPICS — Deferred ========== */}
+      <DeferUntilVisible minHeight="320px" rootMargin="500px 0px">
+        <RelatedProblems currentProblemId={problem.id} />
+      </DeferUntilVisible>
 
       {/* ========== CTA ========== */}
       <section className="py-10 md:py-16 bg-gradient-to-b from-background to-muted/20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.04] via-card to-accent/[0.04] p-6 md:p-10 text-center"
-          >
+          <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/[0.04] via-card to-accent/[0.04] p-6 md:p-10 text-center reveal-on-scroll">
             <div className="text-3xl md:text-4xl mb-3">🙏</div>
             <h2 className="text-xl md:text-2xl font-bold mb-2">
               Need Personalized Guidance?
@@ -489,25 +457,21 @@ export default function ProblemDetailPage() {
                 </Button>
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Scroll to top */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-            aria-label="Scroll to top"
-          >
-            <ChevronUp className="h-5 w-5" />
-          </motion.button>
+      {/* Scroll to top — CSS only */}
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className={cn(
+          "fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-all duration-200",
+          showScrollTop ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-80 pointer-events-none"
         )}
-      </AnimatePresence>
+        aria-label="Scroll to top"
+      >
+        <ChevronUp className="h-5 w-5" />
+      </button>
     </Layout>
   );
 }
