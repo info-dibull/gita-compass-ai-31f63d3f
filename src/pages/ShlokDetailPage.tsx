@@ -629,6 +629,37 @@ export default function ShlokDetailPage() {
                 </AnimatedSection>
               )}
 
+              {/* Detailed Editorial Commentary (E-E-A-T) */}
+              {(shlok as any).detailed_commentary && (
+                <AnimatedSection id="commentary" className="mb-8">
+                  <Card className="border-2 border-primary/20 overflow-hidden">
+                    <div className="h-1 bg-gradient-to-r from-primary via-amber-500 to-orange-500" />
+                    <CardContent className="p-5 sm:p-6 md:p-8">
+                      <div className="flex items-center gap-3 mb-5">
+                        <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white">
+                          <BookOpen className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-lg">Editorial Commentary</h3>
+                          <p className="text-xs text-muted-foreground">
+                            Historical context, multiple interpretations & scholarly analysis
+                          </p>
+                        </div>
+                      </div>
+                      <article className="prose prose-sm sm:prose-base dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-h2:text-xl prose-h2:mt-6 prose-h2:mb-3 prose-h3:text-base prose-h3:mt-4 prose-h3:mb-2 prose-p:text-foreground/90 prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground">
+                        <ReactMarkdown>{(shlok as any).detailed_commentary}</ReactMarkdown>
+                      </article>
+                      <div className="mt-6 pt-4 border-t border-border/40">
+                        <AuthorByline
+                          author={(shlok as any).commentary_author || 'Bhagavad Gita Gyan Editorial Team'}
+                          updatedAt={(shlok as any).commentary_updated_at || shlok.updated_at}
+                        />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </AnimatedSection>
+              )}
+
               {/* Life Application & Today's Action */}
               <AnimatedSection id="application" className="space-y-6 mb-8">
                 {displayContent.lifeApplication && (
