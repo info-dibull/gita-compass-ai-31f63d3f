@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { VerseCard } from '@/components/chapters/VerseCard';
 import { cn } from '@/lib/utils';
+import { DeferUntilVisible } from '@/components/DeferUntilVisible';
 
 // Animated counter hook
 function useAnimatedCounter(end: number, duration = 1500) {
