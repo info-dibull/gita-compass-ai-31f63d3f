@@ -417,95 +417,97 @@ export default function ChapterDetailPage() {
             </div>
           </main>
 
-          {/* ── Sticky Sidebar ── */}
+          {/* ── Sticky Sidebar — IO-deferred so it doesn't impact initial paint ── */}
           <aside className="hidden lg:block w-80 xl:w-[340px] shrink-0">
-            <div className="sticky top-24 space-y-6">
+            <DeferUntilVisible minHeight="600px" rootMargin="400px 0px">
+              <div className="sticky top-24 space-y-6">
 
-              {/* Chapter Info Card */}
-              <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-                <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Chapter Info</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Verses</span>
-                    <span className="font-bold">{shloks?.length || chapter.verse_count || '—'}</span>
+                {/* Chapter Info Card */}
+                <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Chapter Info</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Verses</span>
+                      <span className="font-bold">{shloks?.length || chapter.verse_count || '—'}</span>
+                    </div>
+                    <div className="h-px bg-border/50" />
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Theme</span>
+                      <span className="font-bold text-primary">{chapter.theme}</span>
+                    </div>
+                    <div className="h-px bg-border/50" />
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Read Time</span>
+                      <span className="font-bold flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5 text-muted-foreground" />
+                        ~{Math.ceil((shloks?.length || chapter.verse_count || 10) * 1.5)} min
+                      </span>
+                    </div>
                   </div>
-                  <div className="h-px bg-border/50" />
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Theme</span>
-                    <span className="font-bold text-primary">{chapter.theme}</span>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Quick Actions</h3>
+                  <div className="space-y-2">
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start gap-2 rounded-xl h-10"
+                      onClick={handleCopyLink}
+                    >
+                      {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                      {copied ? 'Link Copied!' : 'Copy Link'}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start gap-2 rounded-xl h-10"
+                      onClick={handleShareWhatsApp}
+                    >
+                      <Share2 className="h-4 w-4" />
+                      Share on WhatsApp
+                    </Button>
                   </div>
-                  <div className="h-px bg-border/50" />
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Read Time</span>
-                    <span className="font-bold flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-muted-foreground" />
-                      ~{Math.ceil((shloks?.length || chapter.verse_count || 10) * 1.5)} min
-                    </span>
+                </div>
+
+                {/* Need Guidance CTA */}
+                <div className="rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5 p-6">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
+                    <MessageCircle className="h-6 w-6 text-white" />
+                  </div>
+                  <h3 className="font-bold mb-2">Need Guidance?</h3>
+                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                    Ask Krishna AI about this chapter's teachings and how to apply them in your life.
+                  </p>
+                  <Link to={`/chat?context=chapter-${chapterNum}`}>
+                    <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-amber-500 hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
+                      Talk to Krishna
+                    </Button>
+                  </Link>
+                </div>
+
+                {/* Sidebar Ad Unit */}
+                <AdSenseUnit adSlot="6612348294" />
+
+                {/* Navigate Chapters */}
+                <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Navigate</h3>
+                  <div className="grid grid-cols-6 gap-1.5">
+                    {Array.from({ length: 18 }, (_, i) => i + 1).map(num => (
+                      <Link key={num} to={`/chapters/${num}`}>
+                        <div className={cn(
+                          "w-full aspect-square rounded-lg flex items-center justify-center text-xs font-bold transition-all",
+                          num === chapterNum
+                            ? "bg-gradient-to-br from-primary to-amber-500 text-white shadow-md"
+                            : "bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                        )}>
+                          {num}
+                        </div>
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
-
-              {/* Quick Actions */}
-              <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-                <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Quick Actions</h3>
-                <div className="space-y-2">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start gap-2 rounded-xl h-10"
-                    onClick={handleCopyLink}
-                  >
-                    {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
-                    {copied ? 'Link Copied!' : 'Copy Link'}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start gap-2 rounded-xl h-10"
-                    onClick={handleShareWhatsApp}
-                  >
-                    <Share2 className="h-4 w-4" />
-                    Share on WhatsApp
-                  </Button>
-                </div>
-              </div>
-
-              {/* Need Guidance CTA */}
-              <div className="rounded-2xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5 p-6">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-amber-500 flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
-                  <MessageCircle className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="font-bold mb-2">Need Guidance?</h3>
-                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                  Ask Krishna AI about this chapter's teachings and how to apply them in your life.
-                </p>
-                <Link to={`/chat?context=chapter-${chapterNum}`}>
-                  <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-amber-500 hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
-                    Talk to Krishna
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Sidebar Ad Unit */}
-              <AdSenseUnit adSlot="6612348294" />
-
-              {/* Navigate Chapters */}
-              <div className="rounded-2xl border border-border/50 bg-card p-6 shadow-sm">
-                <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Navigate</h3>
-                <div className="grid grid-cols-6 gap-1.5">
-                  {Array.from({ length: 18 }, (_, i) => i + 1).map(num => (
-                    <Link key={num} to={`/chapters/${num}`}>
-                      <div className={cn(
-                        "w-full aspect-square rounded-lg flex items-center justify-center text-xs font-bold transition-all",
-                        num === chapterNum
-                          ? "bg-gradient-to-br from-primary to-amber-500 text-white shadow-md"
-                          : "bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary"
-                      )}>
-                        {num}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </DeferUntilVisible>
           </aside>
         </div>
       </div>
