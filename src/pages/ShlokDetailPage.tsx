@@ -707,6 +707,15 @@ export default function ShlokDetailPage() {
                 )}
               </AnimatedSection>
 
+              {/* Related Verses Carousel — AI-suggested via shared problem tags */}
+              <AnimatedSection>
+                <RelatedVersesCarousel
+                  currentChapter={chapterNum}
+                  currentVerse={verseNum}
+                  problemIds={problemIds}
+                />
+              </AnimatedSection>
+
               {/* Share Wisdom */}
               <AnimatedSection>
                 <Suspense fallback={<div className="h-40 rounded-2xl bg-muted/30 animate-pulse" />}>
