@@ -37,6 +37,7 @@ import { trackVerseRead } from '@/hooks/useReadingActivity';
 const NextVerseRecommendation = lazy(() => import('@/components/shlok/NextVerseRecommendation').then(m => ({ default: m.NextVerseRecommendation })));
 import { DeferUntilVisible } from '@/components/DeferUntilVisible';
 import { AuthorByline } from '@/components/AuthorByline';
+import { RelatedVersesCarousel } from '@/components/shlok/RelatedVersesCarousel';
 import ReactMarkdown from 'react-markdown';
 import {
   Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
