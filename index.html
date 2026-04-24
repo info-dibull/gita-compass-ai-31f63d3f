@@ -200,6 +200,41 @@
   <meta name="twitter:title" content="Bhagavad Gita Gyan - Ancient Wisdom for Modern Problems | All 18 Chapters, 700+ Verses Free">
   <meta property="og:description" content="Read Bhagavad Gita online free — all 18 chapters, 700+ verses with Sanskrit, English &amp; Hindi meaning. AI-powered guidance for anxiety, stress, fear &amp; life problems. Talk to Krishna AI counselor.">
   <meta name="twitter:description" content="Read Bhagavad Gita online free — all 18 chapters, 700+ verses with Sanskrit, English &amp; Hindi meaning. AI-powered guidance for anxiety, stress, fear &amp; life problems. Talk to Krishna AI counselor.">
+
+  <!-- Static Person JSON-LD for the editorial team. Present in raw HTML so
+       crawlers / bots that don't execute JavaScript still see the E-E-A-T
+       author entity. The runtime SEOHead on /about-author also injects an
+       identical entity into <head> via react-helmet-async; both reference
+       the same @id so Google de-duplicates them. -->
+  <script type="application/ld+json" data-static-person>
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://www.bhagavadgitagyan.com/about-author#person",
+    "name": "Bhagavad Gita Gyan Editorial Team",
+    "alternateName": "BG Gyan Editors",
+    "url": "https://www.bhagavadgitagyan.com/about-author",
+    "image": "https://www.bhagavadgitagyan.com/og-image.png",
+    "jobTitle": "Spiritual Researchers & Sanskrit Scholars",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Bhagavad Gita Gyan",
+      "url": "https://www.bhagavadgitagyan.com"
+    },
+    "description": "A team of Sanskrit scholars, Vedanta researchers, and spiritual educators dedicated to making the timeless wisdom of the Bhagavad Gita accessible to modern readers worldwide.",
+    "knowsAbout": [
+      "Bhagavad Gita",
+      "Sanskrit Literature",
+      "Vedanta Philosophy",
+      "Hindu Scriptures",
+      "Krishna Consciousness",
+      "Karma Yoga",
+      "Bhakti Yoga",
+      "Jnana Yoga"
+    ],
+    "sameAs": ["https://www.bhagavadgitagyan.com"]
+  }
+  </script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
