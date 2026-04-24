@@ -10,6 +10,7 @@ const SITE_URL = 'https://www.bhagavadgitagyan.com';
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE_URL}/about-author#person`,
   name: 'Bhagavad Gita Gyan Editorial Team',
   alternateName: 'BG Gyan Editors',
   url: `${SITE_URL}/about-author`,
