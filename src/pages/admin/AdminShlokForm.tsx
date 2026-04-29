@@ -75,7 +75,11 @@ export default function AdminShlokForm() {
     status: 'draft',
     story_type: 'corporate',
     sanskrit_audio_url: '',
+    detailed_commentary: '',
+    commentary_author: '',
+    commentary_updated_at: '',
   });
+  const [originalCommentary, setOriginalCommentary] = useState<string>('');
 
   const loadStoryTypes = async () => {
     const { data } = await supabase
