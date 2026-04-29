@@ -37,6 +37,7 @@ import { StoryTypeManager } from '@/components/admin/StoryTypeManager';
 import { AdminSEOFields } from '@/components/admin/AdminSEOFields';
 import { supabase } from '@/integrations/supabase/client';
 import { generateTTS, playBase64Audio } from '@/lib/adminSettings';
+import ReactMarkdown from 'react-markdown';
 
 interface ProblemMapping {
   id: string;
@@ -75,7 +76,11 @@ export default function AdminShlokForm() {
     status: 'draft',
     story_type: 'corporate',
     sanskrit_audio_url: '',
+    detailed_commentary: '',
+    commentary_author: '',
+    commentary_updated_at: '',
   });
+  const [originalCommentary, setOriginalCommentary] = useState<string>('');
 
   const loadStoryTypes = async () => {
     const { data } = await supabase
@@ -108,6 +113,7 @@ export default function AdminShlokForm() {
           const shlok = await getShlokById(id);
           if (shlok) {
             setFormData(shlok);
+            setOriginalCommentary(shlok.detailed_commentary || '');
 
             // Update problem mappings with existing data
             const updatedMappings = mappings.map(m => {
@@ -182,9 +188,19 @@ export default function AdminShlokForm() {
     }
 
     // Set a default english_meaning if not provided (required by DB)
+    const commentaryChanged =
+      (formData.detailed_commentary || '') !== (originalCommentary || '');
     const dataToSubmit = {
       ...formData,
       english_meaning: formData.english_meaning || 'Pending translation',
+      ...(commentaryChanged && formData.detailed_commentary
+        ? {
+            commentary_author:
+              formData.commentary_author?.trim() ||
+              'Bhagavad Gita Gyan Editorial Team',
+            commentary_updated_at: new Date().toISOString(),
+          }
+        : {}),
     };
 
     setIsSaving(true);
@@ -365,12 +381,13 @@ export default function AdminShlokForm() {
           </Button>
 
           <Tabs defaultValue="core" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-7">
+            <TabsList className="grid w-full grid-cols-8">
               <TabsTrigger value="core">Core</TabsTrigger>
               <TabsTrigger value="meanings">Meanings</TabsTrigger>
               <TabsTrigger value="problems">Problems</TabsTrigger>
               <TabsTrigger value="solution">Solution</TabsTrigger>
               <TabsTrigger value="story">Story</TabsTrigger>
+              <TabsTrigger value="commentary">Commentary</TabsTrigger>
               <TabsTrigger value="status">Status</TabsTrigger>
               <TabsTrigger value="seo">SEO</TabsTrigger>
             </TabsList>
@@ -759,6 +776,71 @@ export default function AdminShlokForm() {
                       {(formData.modern_story || '').split(/\s+/).filter(Boolean).length} words
                     </p>
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Tab: Detailed Commentary (Markdown) */}
+            <TabsContent value="commentary">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Scholarly Commentary (Markdown)</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <Label htmlFor="commentary_author">Commentary Author</Label>
+                      <Input
+                        id="commentary_author"
+                        placeholder="Bhagavad Gita Gyan Editorial Team"
+                        value={formData.commentary_author || ''}
+                        onChange={(e) => handleChange('commentary_author', e.target.value)}
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Defaults to "Bhagavad Gita Gyan Editorial Team" if blank.
+                      </p>
+                    </div>
+                    <div>
+                      <Label>Last Updated</Label>
+                      <Input
+                        readOnly
+                        value={
+                          formData.commentary_updated_at
+                            ? new Date(formData.commentary_updated_at).toLocaleString()
+                            : '— auto-set on save when commentary changes —'
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <Tabs defaultValue="edit" className="w-full">
+                    <TabsList>
+                      <TabsTrigger value="edit">Edit</TabsTrigger>
+                      <TabsTrigger value="preview">Preview</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="edit">
+                      <Textarea
+                        id="detailed_commentary"
+                        value={formData.detailed_commentary || ''}
+                        onChange={(e) => handleChange('detailed_commentary', e.target.value)}
+                        rows={24}
+                        placeholder={`## Historical Context\n...\n\n## Word-by-Word Breakdown\n- **Sanskrit** — meaning\n\n## Multiple Scholarly Interpretations\n...\n\n## Modern Application\n...\n\n## Common Misconceptions\n...`}
+                        className="font-mono text-sm"
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {(formData.detailed_commentary || '').length} characters · Markdown supported (headings, lists, **bold**, *italic*).
+                      </p>
+                    </TabsContent>
+                    <TabsContent value="preview">
+                      <div className="prose prose-sm dark:prose-invert max-w-none border rounded-md p-4 min-h-[400px] bg-muted/30">
+                        {formData.detailed_commentary ? (
+                          <ReactMarkdown>{formData.detailed_commentary}</ReactMarkdown>
+                        ) : (
+                          <p className="text-muted-foreground italic">Nothing to preview yet.</p>
+                        )}
+                      </div>
+                    </TabsContent>
+                  </Tabs>
                 </CardContent>
               </Card>
             </TabsContent>

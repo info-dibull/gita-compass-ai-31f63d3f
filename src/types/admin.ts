@@ -117,6 +117,9 @@ export interface AdminShlok {
   published_at?: string;
   created_at?: string;
   updated_at?: string;
+  detailed_commentary?: string;
+  commentary_author?: string;
+  commentary_updated_at?: string;
   chapter?: {
     id: string;
     chapter_number: number;
