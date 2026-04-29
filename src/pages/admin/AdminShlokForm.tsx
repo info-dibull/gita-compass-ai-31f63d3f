@@ -780,6 +780,71 @@ export default function AdminShlokForm() {
               </Card>
             </TabsContent>
 
+            {/* Tab: Detailed Commentary (Markdown) */}
+            <TabsContent value="commentary">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Scholarly Commentary (Markdown)</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div>
+                      <Label htmlFor="commentary_author">Commentary Author</Label>
+                      <Input
+                        id="commentary_author"
+                        placeholder="Bhagavad Gita Gyan Editorial Team"
+                        value={formData.commentary_author || ''}
+                        onChange={(e) => handleChange('commentary_author', e.target.value)}
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Defaults to "Bhagavad Gita Gyan Editorial Team" if blank.
+                      </p>
+                    </div>
+                    <div>
+                      <Label>Last Updated</Label>
+                      <Input
+                        readOnly
+                        value={
+                          formData.commentary_updated_at
+                            ? new Date(formData.commentary_updated_at).toLocaleString()
+                            : '— auto-set on save when commentary changes —'
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <Tabs defaultValue="edit" className="w-full">
+                    <TabsList>
+                      <TabsTrigger value="edit">Edit</TabsTrigger>
+                      <TabsTrigger value="preview">Preview</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="edit">
+                      <Textarea
+                        id="detailed_commentary"
+                        value={formData.detailed_commentary || ''}
+                        onChange={(e) => handleChange('detailed_commentary', e.target.value)}
+                        rows={24}
+                        placeholder={`## Historical Context\n...\n\n## Word-by-Word Breakdown\n- **Sanskrit** — meaning\n\n## Multiple Scholarly Interpretations\n...\n\n## Modern Application\n...\n\n## Common Misconceptions\n...`}
+                        className="font-mono text-sm"
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {(formData.detailed_commentary || '').length} characters · Markdown supported (headings, lists, **bold**, *italic*).
+                      </p>
+                    </TabsContent>
+                    <TabsContent value="preview">
+                      <div className="prose prose-sm dark:prose-invert max-w-none border rounded-md p-4 min-h-[400px] bg-muted/30">
+                        {formData.detailed_commentary ? (
+                          <ReactMarkdown>{formData.detailed_commentary}</ReactMarkdown>
+                        ) : (
+                          <p className="text-muted-foreground italic">Nothing to preview yet.</p>
+                        )}
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
             {/* Tab 6: Status */}
             <TabsContent value="status">
               <Card>
