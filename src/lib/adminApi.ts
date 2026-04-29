@@ -204,6 +204,9 @@ export async function createShlok(data: Partial<AdminShlok>): Promise<AdminShlok
     sanskrit_audio_url: data.sanskrit_audio_url,
     scheduled_publish_at: data.scheduled_publish_at,
     published_at: data.status === 'published' ? new Date().toISOString() : null,
+    detailed_commentary: data.detailed_commentary,
+    commentary_author: data.commentary_author,
+    commentary_updated_at: data.commentary_updated_at,
   };
 
   return adminCrud<AdminShlok>('shloks', 'create', { data: insertData });
