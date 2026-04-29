@@ -38,7 +38,6 @@ import { AdminSEOFields } from '@/components/admin/AdminSEOFields';
 import { supabase } from '@/integrations/supabase/client';
 import { generateTTS, playBase64Audio } from '@/lib/adminSettings';
 import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 
 interface ProblemMapping {
   id: string;
