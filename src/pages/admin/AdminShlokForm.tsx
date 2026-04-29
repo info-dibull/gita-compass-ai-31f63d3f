@@ -380,12 +380,13 @@ export default function AdminShlokForm() {
           </Button>
 
           <Tabs defaultValue="core" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-7">
+            <TabsList className="grid w-full grid-cols-8">
               <TabsTrigger value="core">Core</TabsTrigger>
               <TabsTrigger value="meanings">Meanings</TabsTrigger>
               <TabsTrigger value="problems">Problems</TabsTrigger>
               <TabsTrigger value="solution">Solution</TabsTrigger>
               <TabsTrigger value="story">Story</TabsTrigger>
+              <TabsTrigger value="commentary">Commentary</TabsTrigger>
               <TabsTrigger value="status">Status</TabsTrigger>
               <TabsTrigger value="seo">SEO</TabsTrigger>
             </TabsList>
