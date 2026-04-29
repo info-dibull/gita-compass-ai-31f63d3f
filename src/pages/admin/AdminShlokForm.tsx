@@ -112,6 +112,7 @@ export default function AdminShlokForm() {
           const shlok = await getShlokById(id);
           if (shlok) {
             setFormData(shlok);
+            setOriginalCommentary(shlok.detailed_commentary || '');
 
             // Update problem mappings with existing data
             const updatedMappings = mappings.map(m => {
@@ -186,9 +187,19 @@ export default function AdminShlokForm() {
     }
 
     // Set a default english_meaning if not provided (required by DB)
+    const commentaryChanged =
+      (formData.detailed_commentary || '') !== (originalCommentary || '');
     const dataToSubmit = {
       ...formData,
       english_meaning: formData.english_meaning || 'Pending translation',
+      ...(commentaryChanged && formData.detailed_commentary
+        ? {
+            commentary_author:
+              formData.commentary_author?.trim() ||
+              'Bhagavad Gita Gyan Editorial Team',
+            commentary_updated_at: new Date().toISOString(),
+          }
+        : {}),
     };
 
     setIsSaving(true);
